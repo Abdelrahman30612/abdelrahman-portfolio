@@ -8,6 +8,7 @@ export default function ContactForm({ whatsapp, lang = "ar" }: { whatsapp: strin
   const [typeIdx, setTypeIdx] = useState(0);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot: humans never see/fill this
   useEffect(() => { setStatus(""); }, [lang]);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -16,7 +17,7 @@ export default function ContactForm({ whatsapp, lang = "ar" }: { whatsapp: strin
     try {
       await fetch("/api/messages", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, type, message }),
+        body: JSON.stringify({ name, type, message, website }),
       });
     } catch { /* WhatsApp still opens */ }
     const text = encodeURIComponent(t.waHello(name, type, message));
@@ -24,7 +25,7 @@ export default function ContactForm({ whatsapp, lang = "ar" }: { whatsapp: strin
     setStatus(t.formDone);
   }
   return (
-    <form className="contact" onSubmit={submit}>
+    <form className="contact" onSubmit={submit} style={{ position: "relative" }}>
       <label>{t.formName}
         <input required value={name} onChange={(e) => setName(e.target.value)} placeholder={t.formName} />
       </label>
@@ -36,6 +37,10 @@ export default function ContactForm({ whatsapp, lang = "ar" }: { whatsapp: strin
       <label>{t.formMessage}
         <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.formMessagePh} />
       </label>
+      {/* Honeypot anti-spam field: hidden from humans, bots tend to fill it. */}
+      <input type="text" name="website" value={website} tabIndex={-1} autoComplete="off"
+        aria-hidden="true" onChange={(e) => setWebsite(e.target.value)}
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <button className="btn" type="submit">{t.formSend}</button>
       {status && <p className="accent">{status}</p>}
     </form>
