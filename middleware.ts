@@ -5,14 +5,20 @@ async function verify(token: string | undefined): Promise<boolean> {
   if (!token) return false;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return false;
-  const secret = process.env.SESSION_SECRET || "dev-only-secret-change-me";
+  // Fail closed in production: no fallback secret when SESSION_SECRET is unset.
+  const secret = process.env.SESSION_SECRET
+    || (process.env.NODE_ENV === "production" ? null : "dev-only-secret-change-me");
+  if (!secret) return false;
   const key = await crypto.subtle.importKey(
     "raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
   );
   const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
   const expected = Buffer.from(mac).toString("base64url");
-  if (expected !== sig) return false;
+  if (expected.length !== sig.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
+  if (diff !== 0) return false;
   try {
     const data = JSON.parse(Buffer.from(payload, "base64url").toString());
     return data.admin === true && Date.now() - data.iat < 7 * 24 * 3600 * 1000;
