@@ -156,7 +156,7 @@ export const seedContent: SiteContent = {
     email: "eng.abdulrahman.mustafa@gmail.com",
     phone: "+20 102 556 5796",
     whatsapp: "201025565796",
-    linkedin: "https://www.linkedin.com/in/abdelrahman-mustafa",
+    linkedin: "https://www.linkedin.com/in/abdelrahman-%D9%90mustafa/",
     linkedinLabel: "abdelrahman-mustafa",
     location: "Shebin El-Kom, Menoufia, Egypt",
   },
