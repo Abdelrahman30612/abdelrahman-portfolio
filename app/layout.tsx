@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "عبدالرحمن مصطفى — Full-Stack Developer",
+  title: "Abdelrahman Mostafa | Full-Stack Developer",
   description:
     "البورتفوليو الشخصي لعبدالرحمن مصطفى: مطوّر برمجيات Full-Stack — مواقع ومنصات وأنظمة إدارة بـ Laravel وReact وNode.js، من شبين الكوم، المنوفية.",
 };
