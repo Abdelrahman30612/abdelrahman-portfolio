@@ -108,3 +108,19 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:36px 0;color:var(--mut
 .login-box{max-width:420px;margin:12vh auto;padding:36px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
 .msg{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--card)}
 .msg small{color:var(--dim)}
+/* improvements: lang toggle, hero stats, project links, testimonials, upload */
+.lang-toggle{background:transparent;border:1.5px solid var(--line);color:#e6efe9;border-radius:999px;
+  padding:7px 18px;font-weight:800;font-family:var(--en)}
+.lang-toggle:hover{border-color:var(--accent);color:var(--accent-light)}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}
+.hero-stat b{font-family:var(--en);font-size:1.7rem;color:var(--accent-light);display:block;line-height:1.2}
+.hero-stat span{color:var(--mut);font-size:.92rem}
+.proj-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn.small-btn{padding:8px 22px;min-height:42px;font-size:.95rem}
+.testi blockquote{color:#e6efe9;font-size:1.08rem;line-height:1.9}
+.testi figcaption{margin-top:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.testi figcaption b{color:var(--accent-light)}
+.testi figcaption span{color:var(--mut);font-size:.92rem}
+.admin input[type=file]{margin-top:8px;color:var(--mut);font-family:inherit}
+.admin .upload-note{color:var(--dim);font-size:.9rem;margin-top:6px}
+[dir=ltr] .card .period{text-align:left}
