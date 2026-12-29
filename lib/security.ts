@@ -23,8 +23,10 @@ function prune(now: number, windowMs: number) {
 }
 
 export function clientIp(req: NextRequest): string {
-  // On Vercel, x-forwarded-for is set by the platform edge; take the first hop.
-  const forwarded = req.headers.get("x-forwarded-for");
+  // Prefer Vercel's own header: x-forwarded-for can be overwritten/spoofed if
+  // a proxy/CDN is ever placed in front of Vercel, x-vercel-forwarded-for cannot.
+  const forwarded =
+    req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim() || "unknown";
   return req.headers.get("x-real-ip")?.trim() || "unknown";
 }

@@ -1,4 +1,5 @@
 import { put, list } from "@vercel/blob";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypto";
 import { seedContent, SiteContent, ContactMessage } from "./content";
 
 const hasBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
@@ -47,11 +48,76 @@ export async function getContent(): Promise<SiteContent> {
 export async function saveContent(c: SiteContent): Promise<boolean> {
   return writeJson("content.json", c);
 }
+// --- Contact messages: encrypted at rest ---------------------------------
+// Blob store is public, so messages are stored AES-256-GCM encrypted in
+// messages.enc.json; the public file is unreadable without SESSION_SECRET.
+// NOTE: rotating SESSION_SECRET makes previously stored messages unreadable.
+type EncryptedEnvelope = { v: 1; iv: string; tag: string; data: string };
+
+function messageKey(): Buffer | null {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("SESSION_SECRET missing: refusing to handle contact messages in plaintext");
+      return null;
+    }
+    return createHash("sha256").update("dev-only-messages-key").digest();
+  }
+  return createHash("sha256").update(`messages-encryption:${secret}`).digest();
+}
+
+function encryptMessages(messages: ContactMessage[]): EncryptedEnvelope | null {
+  const key = messageKey();
+  if (!key) return null;
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const data = Buffer.concat([
+    cipher.update(JSON.stringify(messages), "utf8"),
+    cipher.final(),
+  ]);
+  return {
+    v: 1,
+    iv: iv.toString("base64"),
+    tag: cipher.getAuthTag().toString("base64"),
+    data: data.toString("base64"),
+  };
+}
+
+function decryptMessages(env: EncryptedEnvelope): ContactMessage[] | null {
+  const key = messageKey();
+  if (!key) return null;
+  try {
+    const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(env.iv, "base64"));
+    decipher.setAuthTag(Buffer.from(env.tag, "base64"));
+    const plain = Buffer.concat([
+      decipher.update(Buffer.from(env.data, "base64")),
+      decipher.final(),
+    ]).toString("utf8");
+    const parsed = JSON.parse(plain);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    console.error("Failed to decrypt stored contact messages");
+    return null;
+  }
+}
+
 export async function getMessages(): Promise<ContactMessage[]> {
+  if (!messageKey()) return [];
+  const enc = await readJson<EncryptedEnvelope>("messages.enc.json");
+  if (enc?.v === 1) return decryptMessages(enc) ?? [];
+  // Legacy plaintext file from before encryption; migrated on next write.
   return (await readJson<ContactMessage[]>("messages.json")) ?? [];
 }
+
 export async function addMessage(m: ContactMessage): Promise<boolean> {
   const all = await getMessages();
   all.unshift(m);
-  return writeJson("messages.json", all.slice(0, 500));
+  const envelope = encryptMessages(all.slice(0, 500));
+  if (!envelope) return false; // fail closed: never store plaintext
+  const saved = await writeJson("messages.enc.json", envelope);
+  if (saved) {
+    // Wipe any legacy plaintext copy now that encrypted storage succeeded.
+    await writeJson("messages.json", []).catch(() => false);
+  }
+  return saved;
 }
