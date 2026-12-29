@@ -3,7 +3,44 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SiteContent, ContactMessage } from "@/lib/content";
 
-const TABS = ["الهيرو", "النبذة", "الخبرة", "المهارات", "المشاريع", "الخدمات", "القيادة", "التواصل", "الألوان والأقسام", "الرسائل"] as const;
+const TABS = ["الهيرو", "النبذة", "الخبرة", "المهارات", "المشاريع", "الخدمات", "القيادة", "آراء العملاء", "التواصل", "الألوان والأقسام", "الرسائل"] as const;
+
+function F({ label, value, onChange, area }: {
+  label: string; value: string; onChange: (v: string) => void; area?: boolean;
+}) { return (
+  <>
+    <label>{label}</label>
+    {area
+      ? <textarea value={value} onChange={(e) => onChange(e.target.value)} />
+      : <input type="text" value={value} onChange={(e) => onChange(e.target.value)} />}
+  </>
+);
+}
+
+function ImageField({ label, value, onChange }: {
+  label: string; value: string; onChange: (v: string) => void;
+}) {
+  const [upStatus, setUpStatus] = useState("");
+  async function upload(file: File | undefined) {
+    if (!file) return;
+    setUpStatus("بيرفع الصورة…");
+    const fd = new FormData();
+    fd.append("file", file);
+    try {
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.url) { onChange(data.url); setUpStatus("اترفعت ✓ — دوس حفظ عشان تثبت"); }
+      else setUpStatus(data.error || "فشل الرفع");
+    } catch { setUpStatus("فشل الرفع — اتأكد من النت"); }
+  }
+  return (
+    <>
+      <F label={label} value={value} onChange={onChange} />
+      <input type="file" accept="image/*" onChange={(e) => upload(e.target.files?.[0])} />
+      {upStatus && <p className="upload-note">{upStatus}</p>}
+    </>
+  );
+}
 
 export default function Admin() {
   const [c, setC] = useState<SiteContent | null>(null);
@@ -42,16 +79,6 @@ export default function Admin() {
     router.push("/admin/login");
   }
 
-  const F = ({ label, value, onChange, area }: {
-    label: string; value: string; onChange: (v: string) => void; area?: boolean;
-  }) => (
-    <>
-      <label>{label}</label>
-      {area
-        ? <textarea value={value} onChange={(e) => onChange(e.target.value)} />
-        : <input type="text" value={value} onChange={(e) => onChange(e.target.value)} />}
-    </>
-  );
 
   const listControls = <T,>(arr: T[], i: number, apply: (this: SiteContent, a: T[]) => void) => (
     <div className="row" style={{ marginTop: 14 }}>
@@ -60,6 +87,7 @@ export default function Admin() {
       <button className="small danger" onClick={() => set((d) => apply.call(d, arr.filter((_, j) => j !== i)))}>حذف</button>
     </div>
   );
+
 
   return (
     <div className="admin">
@@ -87,9 +115,20 @@ export default function Admin() {
         <F label="العنوان الرئيسي" value={c.hero.headline} onChange={(v) => set((d) => { d.hero.headline = v; })} />
         <F label="الجزء المميز من العنوان" value={c.hero.headlineAccent} onChange={(v) => set((d) => { d.hero.headlineAccent = v; })} />
         <F label="الوصف" area value={c.hero.description} onChange={(v) => set((d) => { d.hero.description = v; })} />
-        <F label="رابط الصورة الشخصية" value={c.hero.portrait} onChange={(v) => set((d) => { d.hero.portrait = v; })} />
+        <ImageField label="الصورة الشخصية (رابط أو ارفع صورة)" value={c.hero.portrait} onChange={(v) => set((d) => { d.hero.portrait = v; })} />
         <F label="زرار أساسي" value={c.hero.primaryCta} onChange={(v) => set((d) => { d.hero.primaryCta = v; })} />
         <F label="زرار ثانوي" value={c.hero.secondaryCta} onChange={(v) => set((d) => { d.hero.secondaryCta = v; })} />
+        <F label="نص زرار تحميل الـCV" value={c.hero.cvLabel} onChange={(v) => set((d) => { d.hero.cvLabel = v; })} />
+        <F label="رابط ملف الـCV" value={c.hero.cvUrl} onChange={(v) => set((d) => { d.hero.cvUrl = v; })} />
+        <h3 style={{ marginTop: 26 }}>النسخة الإنجليزية (Hero)</h3>
+        <F label="Greeting (EN)" value={c.hero.greetingEn ?? ""} onChange={(v) => set((d) => { d.hero.greetingEn = v; })} />
+        <F label="Name (EN)" value={c.hero.nameEn ?? ""} onChange={(v) => set((d) => { d.hero.nameEn = v; })} />
+        <F label="Headline (EN)" value={c.hero.headlineEn ?? ""} onChange={(v) => set((d) => { d.hero.headlineEn = v; })} />
+        <F label="Headline accent (EN)" value={c.hero.headlineAccentEn ?? ""} onChange={(v) => set((d) => { d.hero.headlineAccentEn = v; })} />
+        <F label="Description (EN)" area value={c.hero.descriptionEn ?? ""} onChange={(v) => set((d) => { d.hero.descriptionEn = v; })} />
+        <F label="Primary CTA (EN)" value={c.hero.primaryCtaEn ?? ""} onChange={(v) => set((d) => { d.hero.primaryCtaEn = v; })} />
+        <F label="Secondary CTA (EN)" value={c.hero.secondaryCtaEn ?? ""} onChange={(v) => set((d) => { d.hero.secondaryCtaEn = v; })} />
+        <F label="CV button (EN)" value={c.hero.cvLabelEn ?? ""} onChange={(v) => set((d) => { d.hero.cvLabelEn = v; })} />
       </>)}
 
       {tab === "النبذة" && (<>
@@ -97,6 +136,8 @@ export default function Admin() {
         <F label="الجزء المميز" value={c.about.titleAccent} onChange={(v) => set((d) => { d.about.titleAccent = v; })} />
         <F label="المقدمة" area value={c.about.intro} onChange={(v) => set((d) => { d.about.intro = v; })} />
         <F label="النبذة الكاملة" area value={c.about.body} onChange={(v) => set((d) => { d.about.body = v; })} />
+        <F label="Intro (EN)" area value={c.about.introEn ?? ""} onChange={(v) => set((d) => { d.about.introEn = v; })} />
+        <F label="About body (EN)" area value={c.about.bodyEn ?? ""} onChange={(v) => set((d) => { d.about.bodyEn = v; })} />
         <h3 style={{ marginTop: 26 }}>الإحصائيات</h3>
                 <button className="small" onClick={() => set((d) => { d.about.stats.unshift({ value: "0", label: "جديد" }); })}>+ إضافة إحصائية</button>
 
@@ -104,6 +145,7 @@ export default function Admin() {
           <div className="item" key={i}>
             <F label="الرقم" value={s.value} onChange={(v) => set((d) => { d.about.stats[i].value = v; })} />
             <F label="الوصف" value={s.label} onChange={(v) => set((d) => { d.about.stats[i].label = v; })} />
+            <F label="Label (EN)" value={s.labelEn ?? ""} onChange={(v) => set((d) => { d.about.stats[i].labelEn = v; })} />
             {listControls(c.about.stats, i, function (a) { (this as SiteContent).about.stats = a; })}
           </div>
         ))}
@@ -146,7 +188,7 @@ export default function Admin() {
 
       {tab === "المشاريع" && (<>
                 <button className="small" onClick={() => set((d) => {
-          d.projects.unshift({ title: "مشروع جديد", description: "", category: "web", featured: false, image: "", tags: [] });
+          d.projects.unshift({ title: "مشروع جديد", description: "", category: "web", featured: false, image: "", tags: [], liveUrl: "", githubUrl: "" });
         })}>+ إضافة مشروع</button>
 
         {c.projects.map((p, i) => (
@@ -163,7 +205,9 @@ export default function Admin() {
                 onChange={(e) => set((d) => { d.projects[i].featured = e.target.checked; })} />
               مشروع مميز (Featured)
             </label>
-            <F label="رابط الصورة (اختياري)" value={p.image} onChange={(v) => set((d) => { d.projects[i].image = v; })} />
+            <ImageField label="صورة المشروع (رابط أو ارفع صورة)" value={p.image} onChange={(v) => set((d) => { d.projects[i].image = v; })} />
+            <F label="رابط اللايف (اختياري)" value={p.liveUrl ?? ""} onChange={(v) => set((d) => { d.projects[i].liveUrl = v; })} />
+            <F label="رابط GitHub (اختياري)" value={p.githubUrl ?? ""} onChange={(v) => set((d) => { d.projects[i].githubUrl = v; })} />
             <F label="التاجات (افصل بفاصلة)" value={p.tags.join(", ")}
               onChange={(v) => set((d) => { d.projects[i].tags = v.split(",").map((s) => s.trim()).filter(Boolean); })} />
             {listControls(c.projects, i, function (a) { (this as SiteContent).projects = a; })}
@@ -201,6 +245,20 @@ export default function Admin() {
         ))}
       </>)}
 
+      {tab === "آراء العملاء" && (<>
+        <p style={{ color: "var(--mut)" }}>القسم بيظهر في الموقع بس لما يكون فيه رأي واحد على الأقل.</p>
+        <button className="small" onClick={() => set((d) => { d.testimonials.unshift({ name: "", role: "", text: "" }); })}>+ إضافة رأي عميل</button>
+
+        {c.testimonials.map((tm, i) => (
+          <div className="item" key={i}>
+            <F label="اسم العميل" value={tm.name} onChange={(v) => set((d) => { d.testimonials[i].name = v; })} />
+            <F label="الدور / الشركة" value={tm.role} onChange={(v) => set((d) => { d.testimonials[i].role = v; })} />
+            <F label="نص الرأي" area value={tm.text} onChange={(v) => set((d) => { d.testimonials[i].text = v; })} />
+            {listControls(c.testimonials, i, function (a) { (this as SiteContent).testimonials = a; })}
+          </div>
+        ))}
+      </>)}
+
       {tab === "التواصل" && (<>
         <F label="عنوان القسم" value={c.contact.titleEn} onChange={(v) => set((d) => { d.contact.titleEn = v; })} />
         <F label="الوصف" area value={c.contact.description} onChange={(v) => set((d) => { d.contact.description = v; })} />
@@ -225,7 +283,7 @@ export default function Admin() {
         ))}
         <h3 style={{ marginTop: 30 }}>إظهار / إخفاء الأقسام</h3>
         {([["about", "النبذة"], ["experience", "الخبرة"], ["skills", "المهارات"], ["projects", "المشاريع"],
-           ["services", "الخدمات"], ["leadership", "القيادة"], ["contact", "التواصل"]] as const).map(([key, label]) => (
+           ["services", "الخدمات"], ["leadership", "القيادة"], ["testimonials", "آراء العملاء"], ["contact", "التواصل"]] as const).map(([key, label]) => (
           <label className="row" key={key} style={{ gap: 8 }}>
             <input type="checkbox" checked={c.sections[key]}
               onChange={(e) => set((d) => { d.sections[key] = e.target.checked; })} />
