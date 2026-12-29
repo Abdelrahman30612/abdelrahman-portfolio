@@ -36,7 +36,7 @@ function ImageField({ label, value, onChange }: {
   return (
     <>
       <F label={label} value={value} onChange={onChange} />
-      <input type="file" accept="image/*" onChange={(e) => upload(e.target.files?.[0])} />
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onChange={(e) => upload(e.target.files?.[0])} />
       {upStatus && <p className="upload-note">{upStatus}</p>}
     </>
   );
