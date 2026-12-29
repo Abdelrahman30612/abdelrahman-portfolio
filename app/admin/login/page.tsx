@@ -13,7 +13,10 @@ export default function Login() {
       body: JSON.stringify({ password }),
     });
     if (res.ok) { router.push("/admin"); router.refresh(); }
-    else setError("كلمة السر غلط، جرّب تاني");
+    else {
+      const data = await res.json().catch(() => ({}));
+      setError(data.error || "كلمة السر غلط، جرّب تاني");
+    }
   }
   return (
     <div className="admin">
