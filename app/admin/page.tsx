@@ -98,6 +98,8 @@ export default function Admin() {
         <F label="المقدمة" area value={c.about.intro} onChange={(v) => set((d) => { d.about.intro = v; })} />
         <F label="النبذة الكاملة" area value={c.about.body} onChange={(v) => set((d) => { d.about.body = v; })} />
         <h3 style={{ marginTop: 26 }}>الإحصائيات</h3>
+                <button className="small" onClick={() => set((d) => { d.about.stats.unshift({ value: "0", label: "جديد" }); })}>+ إضافة إحصائية</button>
+
         {c.about.stats.map((s, i) => (
           <div className="item" key={i}>
             <F label="الرقم" value={s.value} onChange={(v) => set((d) => { d.about.stats[i].value = v; })} />
@@ -105,12 +107,13 @@ export default function Admin() {
             {listControls(c.about.stats, i, function (a) { (this as SiteContent).about.stats = a; })}
           </div>
         ))}
-        <button className="small" onClick={() => set((d) => { d.about.stats.push({ value: "0", label: "جديد" }); })}>+ إضافة إحصائية</button>
         <F label="الشهادات (كل شهادة في سطر)" area value={c.about.certificates.join("\n")}
           onChange={(v) => set((d) => { d.about.certificates = v.split("\n").filter(Boolean); })} />
       </>)}
 
       {tab === "الخبرة" && (<>
+                <button className="small" onClick={() => set((d) => { d.experience.unshift({ period: "", title: "خبرة جديدة", description: "" }); })}>+ إضافة خبرة</button>
+
         {c.experience.map((e, i) => (
           <div className="item" key={i}>
             <F label="الفترة" value={e.period} onChange={(v) => set((d) => { d.experience[i].period = v; })} />
@@ -119,7 +122,6 @@ export default function Admin() {
             {listControls(c.experience, i, function (a) { (this as SiteContent).experience = a; })}
           </div>
         ))}
-        <button className="small" onClick={() => set((d) => { d.experience.push({ period: "", title: "خبرة جديدة", description: "" }); })}>+ إضافة خبرة</button>
       </>)}
 
       {tab === "المهارات" && (<>
@@ -128,6 +130,8 @@ export default function Admin() {
         <F label="الوصف" area value={c.skillsIntro.description} onChange={(v) => set((d) => { d.skillsIntro.description = v; })} />
         <F label="بادجات التقنيات (افصل بفاصلة)" area value={c.skillsIntro.badges.join(", ")}
           onChange={(v) => set((d) => { d.skillsIntro.badges = v.split(",").map((s) => s.trim()).filter(Boolean); })} />
+                <button className="small" onClick={() => set((d) => { d.skillGroups.unshift({ title: "مجموعة جديدة", folder: "new/", description: "", skills: [] }); })}>+ إضافة مجموعة</button>
+
         {c.skillGroups.map((g, i) => (
           <div className="item" key={i}>
             <F label="اسم المجموعة" value={g.title} onChange={(v) => set((d) => { d.skillGroups[i].title = v; })} />
@@ -138,10 +142,13 @@ export default function Admin() {
             {listControls(c.skillGroups, i, function (a) { (this as SiteContent).skillGroups = a; })}
           </div>
         ))}
-        <button className="small" onClick={() => set((d) => { d.skillGroups.push({ title: "مجموعة جديدة", folder: "new/", description: "", skills: [] }); })}>+ إضافة مجموعة</button>
       </>)}
 
       {tab === "المشاريع" && (<>
+                <button className="small" onClick={() => set((d) => {
+          d.projects.unshift({ title: "مشروع جديد", description: "", category: "web", featured: false, image: "", tags: [] });
+        })}>+ إضافة مشروع</button>
+
         {c.projects.map((p, i) => (
           <div className="item" key={i}>
             <F label="اسم المشروع" value={p.title} onChange={(v) => set((d) => { d.projects[i].title = v; })} />
@@ -162,14 +169,13 @@ export default function Admin() {
             {listControls(c.projects, i, function (a) { (this as SiteContent).projects = a; })}
           </div>
         ))}
-        <button className="small" onClick={() => set((d) => {
-          d.projects.push({ title: "مشروع جديد", description: "", category: "web", featured: false, image: "", tags: [] });
-        })}>+ إضافة مشروع</button>
       </>)}
 
       {tab === "الخدمات" && (<>
         <F label="عنوان القسم (إنجليزي)" value={c.servicesIntro.titleEn} onChange={(v) => set((d) => { d.servicesIntro.titleEn = v; })} />
         <F label="وصف القسم" area value={c.servicesIntro.description} onChange={(v) => set((d) => { d.servicesIntro.description = v; })} />
+                <button className="small" onClick={() => set((d) => { d.services.unshift({ titleEn: "New Service", title: "خدمة جديدة", description: "", tags: [] }); })}>+ إضافة خدمة</button>
+
         {c.services.map((s, i) => (
           <div className="item" key={i}>
             <F label="العنوان الإنجليزي" value={s.titleEn} onChange={(v) => set((d) => { d.services[i].titleEn = v; })} />
@@ -180,10 +186,11 @@ export default function Admin() {
             {listControls(c.services, i, function (a) { (this as SiteContent).services = a; })}
           </div>
         ))}
-        <button className="small" onClick={() => set((d) => { d.services.push({ titleEn: "New Service", title: "خدمة جديدة", description: "", tags: [] }); })}>+ إضافة خدمة</button>
       </>)}
 
       {tab === "القيادة" && (<>
+                <button className="small" onClick={() => set((d) => { d.leadership.unshift({ role: "", title: "دور جديد", description: "" }); })}>+ إضافة دور</button>
+
         {c.leadership.map((l, i) => (
           <div className="item" key={i}>
             <F label="الدور" value={l.role} onChange={(v) => set((d) => { d.leadership[i].role = v; })} />
@@ -192,7 +199,6 @@ export default function Admin() {
             {listControls(c.leadership, i, function (a) { (this as SiteContent).leadership = a; })}
           </div>
         ))}
-        <button className="small" onClick={() => set((d) => { d.leadership.push({ role: "", title: "دور جديد", description: "" }); })}>+ إضافة دور</button>
       </>)}
 
       {tab === "التواصل" && (<>
