@@ -24,9 +24,25 @@ async function writeJson(name: string, data: unknown): Promise<boolean> {
   return true;
 }
 
+function normalize(stored: Partial<SiteContent>): SiteContent {
+  const c: SiteContent = {
+    ...seedContent,
+    ...stored,
+    theme: { ...seedContent.theme, ...(stored.theme ?? {}) },
+    sections: { ...seedContent.sections, ...(stored.sections ?? {}) },
+    hero: { ...seedContent.hero, ...(stored.hero ?? {}) },
+    about: { ...seedContent.about, ...(stored.about ?? {}) },
+    skillsIntro: { ...seedContent.skillsIntro, ...(stored.skillsIntro ?? {}) },
+    servicesIntro: { ...seedContent.servicesIntro, ...(stored.servicesIntro ?? {}) },
+    contact: { ...seedContent.contact, ...(stored.contact ?? {}) },
+    projects: (stored.projects ?? seedContent.projects).map((p) => ({ liveUrl: "", githubUrl: "", ...p })),
+    testimonials: stored.testimonials ?? [],
+  };
+  return c;
+}
 export async function getContent(): Promise<SiteContent> {
-  const stored = await readJson<SiteContent>("content.json");
-  return stored ? { ...seedContent, ...stored } : seedContent;
+  const stored = await readJson<Partial<SiteContent>>("content.json");
+  return stored ? normalize(stored) : seedContent;
 }
 export async function saveContent(c: SiteContent): Promise<boolean> {
   return writeJson("content.json", c);
