@@ -44,9 +44,11 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
         }
         return base;
       });
-      const volt = { liveUrl: "", githubUrl: "", ...seedContent.projects[0] };
+      const yourTrip = { liveUrl: "", githubUrl: "", ...seedContent.projects[0] };
+      if (!mapped.some((p) => p.title.includes("YourTrip"))) mapped.unshift(yourTrip);
+      const volt = { liveUrl: "", githubUrl: "", ...seedContent.projects[1] };
       if (!mapped.some((p) => p.title.includes("Volt Store"))) mapped.unshift(volt);
-      const rank = (t: string) => (t.includes("Volt Store") ? 0 : t.includes("ShipTrack") ? 1 : 2);
+      const rank = (t: string) => (t.includes("YourTrip") ? 0 : t.includes("Volt Store") ? 1 : t.includes("ShipTrack") ? 2 : 3);
       return mapped.sort((a, b) => rank(a.title) - rank(b.title));
     })(),
     testimonials: stored.testimonials ?? [],
