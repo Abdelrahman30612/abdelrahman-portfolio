@@ -39,10 +39,10 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     projects: (stored.projects ?? seedContent.projects).map((p) => {
       const base = { liveUrl: "", githubUrl: "", ...p };
       if (base.title.includes("شحن") && !base.liveUrl) {
-        return { ...base, title: "ShipTrack — نظام إدارة شحن", description: "نظام إدارة شحن وتتبع شحنات كامل: داش بورد وإحصائيات، إدارة طلبات الشحن بحثًا وفلترة، وصفحة تتبع برقم الشحنة — مبني بـ Next.js وTypeScript.", featured: true, tags: ["Next.js", "TypeScript", "Logistics"], liveUrl: "https://shipping-management-system-navy.vercel.app", githubUrl: "https://github.com/Abdelrahman30612/shipping-management-system" };
+        return { ...base, title: "ShipTrack — نظام إدارة شحن", description: "نظام إدارة شحن وتتبع شحنات كامل: داش بورد وإحصائيات، إدارة طلبات الشحن بحثًا وفلترة، وصفحة تتبع برقم الشحنة — مبني بـ Next.js وTypeScript.", featured: true, image: "/images/shiptrack.jpg", tags: ["Next.js", "TypeScript", "Logistics"], liveUrl: "https://shipping-management-system-navy.vercel.app", githubUrl: "https://github.com/Abdelrahman30612/shipping-management-system" };
       }
       return base;
-    }),
+    }).sort((a, b) => Number(b.title.includes("ShipTrack")) - Number(a.title.includes("ShipTrack"))),
     testimonials: stored.testimonials ?? [],
   };
   return c;
