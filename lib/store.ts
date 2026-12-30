@@ -37,7 +37,8 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     servicesIntro: { ...seedContent.servicesIntro, ...(stored.servicesIntro ?? {}) },
     contact: { ...seedContent.contact, ...(stored.contact ?? {}) },
     projects: (() => {
-      const mapped = (stored.projects ?? seedContent.projects).map((p) => {
+      const removed = ["نظام إدارة كافيه", "نظام إدارة صيدلية", "مواقع بورتفوليو لعملاء", "معمارية قاعدة بيانات هايبر ماركت"];
+      const mapped = (stored.projects ?? seedContent.projects).filter((p) => !removed.some((r) => p.title.includes(r))).map((p) => {
         const base = { liveUrl: "", githubUrl: "", ...p };
         if (base.title.includes("شحن") && !base.liveUrl) {
           return { ...base, title: "ShipTrack — نظام إدارة شحن", description: "نظام إدارة شحن وتتبع شحنات كامل: داش بورد وإحصائيات، إدارة طلبات الشحن بحثًا وفلترة، وصفحة تتبع برقم الشحنة — مبني بـ Next.js وTypeScript.", featured: true, image: "/images/shiptrack.jpg", tags: ["Next.js", "TypeScript", "Logistics"], liveUrl: "https://shipping-management-system-navy.vercel.app", githubUrl: "https://github.com/Abdelrahman30612/shipping-management-system" };
