@@ -36,13 +36,19 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     skillsIntro: { ...seedContent.skillsIntro, ...(stored.skillsIntro ?? {}) },
     servicesIntro: { ...seedContent.servicesIntro, ...(stored.servicesIntro ?? {}) },
     contact: { ...seedContent.contact, ...(stored.contact ?? {}) },
-    projects: (stored.projects ?? seedContent.projects).map((p) => {
-      const base = { liveUrl: "", githubUrl: "", ...p };
-      if (base.title.includes("شحن") && !base.liveUrl) {
-        return { ...base, title: "ShipTrack — نظام إدارة شحن", description: "نظام إدارة شحن وتتبع شحنات كامل: داش بورد وإحصائيات، إدارة طلبات الشحن بحثًا وفلترة، وصفحة تتبع برقم الشحنة — مبني بـ Next.js وTypeScript.", featured: true, image: "/images/shiptrack.jpg", tags: ["Next.js", "TypeScript", "Logistics"], liveUrl: "https://shipping-management-system-navy.vercel.app", githubUrl: "https://github.com/Abdelrahman30612/shipping-management-system" };
-      }
-      return base;
-    }).sort((a, b) => Number(b.title.includes("ShipTrack")) - Number(a.title.includes("ShipTrack"))),
+    projects: (() => {
+      const mapped = (stored.projects ?? seedContent.projects).map((p) => {
+        const base = { liveUrl: "", githubUrl: "", ...p };
+        if (base.title.includes("شحن") && !base.liveUrl) {
+          return { ...base, title: "ShipTrack — نظام إدارة شحن", description: "نظام إدارة شحن وتتبع شحنات كامل: داش بورد وإحصائيات، إدارة طلبات الشحن بحثًا وفلترة، وصفحة تتبع برقم الشحنة — مبني بـ Next.js وTypeScript.", featured: true, image: "/images/shiptrack.jpg", tags: ["Next.js", "TypeScript", "Logistics"], liveUrl: "https://shipping-management-system-navy.vercel.app", githubUrl: "https://github.com/Abdelrahman30612/shipping-management-system" };
+        }
+        return base;
+      });
+      const volt = { liveUrl: "", githubUrl: "", ...seedContent.projects[0] };
+      if (!mapped.some((p) => p.title.includes("Volt Store"))) mapped.unshift(volt);
+      const rank = (t: string) => (t.includes("Volt Store") ? 0 : t.includes("ShipTrack") ? 1 : 2);
+      return mapped.sort((a, b) => rank(a.title) - rank(b.title));
+    })(),
     testimonials: stored.testimonials ?? [],
   };
   return c;
