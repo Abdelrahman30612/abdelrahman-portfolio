@@ -44,11 +44,11 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
         }
         return base;
       });
-      const yourTrip = { liveUrl: "", githubUrl: "", ...seedContent.projects[0] };
-      if (!mapped.some((p) => p.title.includes("YourTrip"))) mapped.unshift(yourTrip);
-      const volt = { liveUrl: "", githubUrl: "", ...seedContent.projects[1] };
-      if (!mapped.some((p) => p.title.includes("Volt Store"))) mapped.unshift(volt);
-      const rank = (t: string) => (t.includes("YourTrip") ? 0 : t.includes("Volt Store") ? 1 : t.includes("ShipTrack") ? 2 : 3);
+      const seedBy = (name: string) => seedContent.projects.find((p) => p.title.includes(name))!;
+      if (!mapped.some((p) => p.title.includes("شفاء"))) mapped.unshift({ liveUrl: "", githubUrl: "", ...seedBy("شفاء") });
+      if (!mapped.some((p) => p.title.includes("YourTrip"))) mapped.unshift({ liveUrl: "", githubUrl: "", ...seedBy("YourTrip") });
+      if (!mapped.some((p) => p.title.includes("Volt Store"))) mapped.unshift({ liveUrl: "", githubUrl: "", ...seedBy("Volt Store") });
+      const rank = (t: string) => (t.includes("شفاء") ? 0 : t.includes("YourTrip") ? 1 : t.includes("Volt Store") ? 2 : t.includes("ShipTrack") ? 3 : 4);
       return mapped.sort((a, b) => rank(a.title) - rank(b.title));
     })(),
     testimonials: stored.testimonials ?? [],
