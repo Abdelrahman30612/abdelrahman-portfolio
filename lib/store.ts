@@ -42,6 +42,8 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
         if (base.title.includes("شحن") && !base.liveUrl) {
           return { ...base, title: "ShipTrack — نظام إدارة شحن", description: "نظام إدارة شحن وتتبع شحنات كامل: داش بورد وإحصائيات، إدارة طلبات الشحن بحثًا وفلترة، وصفحة تتبع برقم الشحنة — مبني بـ Next.js وTypeScript.", featured: true, image: "/images/shiptrack.jpg", tags: ["Next.js", "TypeScript", "Logistics"], liveUrl: "https://shipping-management-system-navy.vercel.app", githubUrl: "https://github.com/Abdelrahman30612/shipping-management-system" };
         }
+        const seed = seedContent.projects.find((sp) => sp.title === base.title);
+        if (seed) return { ...base, liveUrl: base.liveUrl || seed.liveUrl || "", githubUrl: base.githubUrl || seed.githubUrl || "" };
         return base;
       });
       const seedBy = (name: string) => seedContent.projects.find((p) => p.title.includes(name))!;
