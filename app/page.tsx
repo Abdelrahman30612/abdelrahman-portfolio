@@ -1,9 +1,7 @@
-import { getContent } from "@/lib/store";
-import Site from "@/components/Site";
+import HomePage from "@/components/HomePage";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
-  const c = await getContent();
-  return <Site c={c} />;
+export default function Home() {
+  return <HomePage lang="ar" />;
 }
