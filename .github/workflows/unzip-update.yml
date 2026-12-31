@@ -1,0 +1,25 @@
+name: unzip-update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          mkdir -p /tmp/extracted
+          unzip -o portfolio-update6.zip -d /tmp/extracted
+          SRC=/tmp/extracted
+          COUNT=$(ls -A /tmp/extracted | wc -l)
+          FIRST=$(ls -A /tmp/extracted | head -1)
+          if [ "$COUNT" = "1" ] && [ -d "/tmp/extracted/$FIRST" ] && { [ -f "/tmp/extracted/$FIRST/package.json" ] || [ -d "/tmp/extracted/$FIRST/app" ]; }; then SRC="/tmp/extracted/$FIRST"; fi
+          cp -a "$SRC"/. .
+          rm -f portfolio-update6.zip
+          rm -rf .github/workflows/unzip-update.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "English share preview" || echo "nothing to commit"
+          git push
