@@ -7,11 +7,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Private dashboard and API endpoints must never be indexed.
-        disallow: ["/admin", "/admin/", "/api/"],
+        // Only the API is disallowed. The dashboard is intentionally
+        // NOT listed here: naming it in robots.txt advertises its URL,
+        // and a disallow would stop crawlers from ever seeing the
+        // noindex meta + X-Robots-Tag that keep it out of results.
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   };
 }
