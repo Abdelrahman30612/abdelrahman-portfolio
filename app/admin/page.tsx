@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SiteContent, ContactMessage } from "@/lib/content";
 
@@ -7,14 +7,16 @@ const TABS = ["الهيرو", "النبذة", "الخبرة", "المهارات"
 
 function F({ label, value, onChange, area }: {
   label: string; value: string; onChange: (v: string) => void; area?: boolean;
-}) { return (
+}) {
+  const id = useId();
+  return (
   <>
-    <label>{label}</label>
+    <label htmlFor={id}>{label}</label>
     {area
-      ? <textarea value={value} onChange={(e) => onChange(e.target.value)} />
-      : <input type="text" value={value} onChange={(e) => onChange(e.target.value)} />}
+      ? <textarea id={id} value={value} onChange={(e) => onChange(e.target.value)} />
+      : <input id={id} type="text" value={value} onChange={(e) => onChange(e.target.value)} />}
   </>
-);
+  );
 }
 
 function ImageField({ label, value, onChange }: {
@@ -36,8 +38,8 @@ function ImageField({ label, value, onChange }: {
   return (
     <>
       <F label={label} value={value} onChange={onChange} />
-      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onChange={(e) => upload(e.target.files?.[0])} />
-      {upStatus && <p className="upload-note">{upStatus}</p>}
+      <input type="file" aria-label={`رفع صورة: ${label}`} accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onChange={(e) => upload(e.target.files?.[0])} />
+      {upStatus && <p className="upload-note" role="status">{upStatus}</p>}
     </>
   );
 }
@@ -51,10 +53,13 @@ export default function Admin() {
 
   useEffect(() => {
     fetch("/api/content").then((r) => r.json()).then(setC);
-    fetch("/api/messages").then((r) => r.json()).then(setMessages).catch(() => {});
+    fetch("/api/messages").then((r) => {
+      if (r.status === 401) { router.push("/admin/login"); return []; }
+      return r.json();
+    }).then(setMessages).catch(() => {});
   }, []);
 
-  if (!c) return <div className="admin"><p>بيحمّل…</p></div>;
+  if (!c) return <div className="admin" aria-busy="true"><p role="status">بيحمّل…</p></div>;
 
   const set = (fn: (draft: SiteContent) => void) => {
     const next = structuredClone(c);
@@ -94,15 +99,15 @@ export default function Admin() {
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h1>داش بورد الموقع</h1>
         <div className="row">
-          <a className="small" href="/" target="_blank">شوف الموقع ↗</a>
+          <a className="small" href="/" target="_blank" rel="noopener noreferrer" aria-label="شوف الموقع (يفتح في تبويب جديد)">شوف الموقع <span aria-hidden="true">↗</span></a>
           <button className="small danger" onClick={logout}>تسجيل خروج</button>
         </div>
       </div>
       <p style={{ color: "var(--mut)" }}>عدّل أي جزء ودوس حفظ — التعديل بيظهر في الموقع على طول.</p>
 
-      <div className="tabs">
+      <div className="tabs" role="group" aria-label="أقسام الداش بورد">
         {TABS.map((t) => (
-          <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
+          <button key={t} type="button" className={tab === t ? "on" : ""} aria-pressed={tab === t} onClick={() => setTab(t)}>
             {t}{t === "الرسائل" && messages.length ? ` (${messages.length})` : ""}
           </button>
         ))}
@@ -120,7 +125,7 @@ export default function Admin() {
         <F label="زرار ثانوي" value={c.hero.secondaryCta} onChange={(v) => set((d) => { d.hero.secondaryCta = v; })} />
         <F label="نص زرار تحميل الـCV" value={c.hero.cvLabel} onChange={(v) => set((d) => { d.hero.cvLabel = v; })} />
         <F label="رابط ملف الـCV" value={c.hero.cvUrl} onChange={(v) => set((d) => { d.hero.cvUrl = v; })} />
-        <h3 style={{ marginTop: 26 }}>النسخة الإنجليزية (Hero)</h3>
+        <h2 style={{ marginTop: 26, fontSize: "1.17rem" }}>النسخة الإنجليزية (Hero)</h2>
         <F label="Greeting (EN)" value={c.hero.greetingEn ?? ""} onChange={(v) => set((d) => { d.hero.greetingEn = v; })} />
         <F label="Name (EN)" value={c.hero.nameEn ?? ""} onChange={(v) => set((d) => { d.hero.nameEn = v; })} />
         <F label="Headline (EN)" value={c.hero.headlineEn ?? ""} onChange={(v) => set((d) => { d.hero.headlineEn = v; })} />
@@ -138,7 +143,7 @@ export default function Admin() {
         <F label="النبذة الكاملة" area value={c.about.body} onChange={(v) => set((d) => { d.about.body = v; })} />
         <F label="Intro (EN)" area value={c.about.introEn ?? ""} onChange={(v) => set((d) => { d.about.introEn = v; })} />
         <F label="About body (EN)" area value={c.about.bodyEn ?? ""} onChange={(v) => set((d) => { d.about.bodyEn = v; })} />
-        <h3 style={{ marginTop: 26 }}>الإحصائيات</h3>
+        <h2 style={{ marginTop: 26, fontSize: "1.17rem" }}>الإحصائيات</h2>
                 <button className="small" onClick={() => set((d) => { d.about.stats.unshift({ value: "0", label: "جديد" }); })}>+ إضافة إحصائية</button>
 
         {c.about.stats.map((s, i) => (
@@ -195,8 +200,8 @@ export default function Admin() {
           <div className="item" key={i}>
             <F label="اسم المشروع" value={p.title} onChange={(v) => set((d) => { d.projects[i].title = v; })} />
             <F label="الوصف" area value={p.description} onChange={(v) => set((d) => { d.projects[i].description = v; })} />
-            <label>التصنيف</label>
-            <select value={p.category} onChange={(e) => set((d) => { d.projects[i].category = e.target.value as "web" | "sys"; })}>
+            <label htmlFor={`project-category-${i}`}>التصنيف</label>
+            <select id={`project-category-${i}`} value={p.category} onChange={(e) => set((d) => { d.projects[i].category = e.target.value as "web" | "sys"; })}>
               <option value="web">موقع / منصة</option>
               <option value="sys">نظام إدارة</option>
             </select>
@@ -272,16 +277,16 @@ export default function Admin() {
       </>)}
 
       {tab === "الألوان والأقسام" && (<>
-        <h3>ألوان الموقع</h3>
+        <h2 style={{ fontSize: "1.17rem" }}>ألوان الموقع</h2>
         {([["accent", "اللون الأساسي"], ["accentDark", "اللون الغامق"], ["accentLight", "اللون الفاتح"]] as const).map(([key, label]) => (
           <div className="row" key={key} style={{ marginTop: 14 }}>
-            <input type="color" value={c.theme[key]}
+            <input type="color" aria-label={label} value={c.theme[key]}
               onChange={(e) => set((d) => { d.theme[key] = e.target.value; })}
               style={{ width: 56, height: 40, border: "none", background: "none", cursor: "pointer" }} />
             <span>{label}: <span className="en">{c.theme[key]}</span></span>
           </div>
         ))}
-        <h3 style={{ marginTop: 30 }}>إظهار / إخفاء الأقسام</h3>
+        <h2 style={{ marginTop: 30, fontSize: "1.17rem" }}>إظهار / إخفاء الأقسام</h2>
         {([["about", "النبذة"], ["experience", "الخبرة"], ["skills", "المهارات"], ["projects", "المشاريع"],
            ["services", "الخدمات"], ["leadership", "القيادة"], ["testimonials", "آراء العملاء"], ["contact", "التواصل"]] as const).map(([key, label]) => (
           <label className="row" key={key} style={{ gap: 8 }}>
@@ -305,7 +310,7 @@ export default function Admin() {
 
       <div className="savebar">
         <button className="btn" onClick={save}>حفظ التعديلات</button>
-        {status && <span className="accent">{status}</span>}
+        {status && <span className="accent" role="status">{status}</span>}
       </div>
     </div>
   );
