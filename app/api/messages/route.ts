@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getMessages, addMessage } from "@/lib/store";
 import { clientIp, checkRateLimit, recordHit } from "@/lib/security";
+import { isAdminRequest } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -9,11 +10,17 @@ export const dynamic = "force-dynamic";
 const MAX_PER_HOUR = 5;
 const WINDOW_MS = 60 * 60 * 1000;
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
   return NextResponse.json(await getMessages());
 }
 
 export async function POST(req: NextRequest) {
+  if (Number(req.headers.get("content-length") || 0) > 16 * 1024) {
+    return NextResponse.json({ error: "payload too large" }, { status: 413 });
+  }
   const body = await req.json().catch(() => ({}));
   const { name, type, message, website } = body ?? {};
 
