@@ -1,0 +1,38 @@
+name: Unzip portfolio update
+on:
+  push:
+    branches: [main]
+    paths: ['portfolio-update2.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract update and commit contents
+        run: |
+          set -e
+          mkdir -p /tmp/update
+          unzip -o portfolio-update2.zip -d /tmp/update
+          rm -rf /tmp/update/__MACOSX
+          find /tmp/update -name .DS_Store -delete
+          find /tmp/update -maxdepth 3 -print
+          root=/tmp/update
+          count=$(find /tmp/update -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find /tmp/update -mindepth 1 -maxdepth 1)
+            name=$(basename "$only")
+            case "$name" in app|components|lib|public|.github) ;; *)
+              if [ -d "$only" ] && { [ -e "$only/package.json" ] || [ -d "$only/app" ] || [ -d "$only/components" ] || [ -d "$only/lib" ] || [ -d "$only/public" ]; }; then root="$only"; fi;;
+            esac
+          fi
+          echo "Extract root: $root"
+          cp -a "$root"/. ./
+          rm -f portfolio-update2.zip .github/workflows/unzip-update.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Services tab update: services in nav, remove services section from homepage"
+          git push
