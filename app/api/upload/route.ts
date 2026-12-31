@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { put } from "@vercel/blob";
 import { isSameOrigin } from "@/lib/security";
+import { isAdminRequest } from "@/lib/auth";
 
-// Auth is enforced by middleware (admin_session cookie required for /api/upload).
+// Auth is enforced here at route level (admin_session cookie required).
 // Only raster images are accepted: SVG is rejected outright because it can
 // carry script (stored XSS when served from the public blob domain).
 const ALLOWED: Record<string, string[]> = {
@@ -31,6 +32,12 @@ function matchesSignature(type: string, b: Uint8Array): boolean {
 export async function POST(req: NextRequest) {
   if (!isSameOrigin(req)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  if (!isAdminRequest(req)) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+  if (Number(req.headers.get("content-length") || 0) > 9 * 1024 * 1024) {
+    return NextResponse.json({ error: "الصورة أكبر من 8 ميجا" }, { status: 413 });
   }
   let form: FormData;
   try {
