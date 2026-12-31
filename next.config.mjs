@@ -37,7 +37,10 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 export default {
-  images: { unoptimized: true },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
