@@ -1,22 +1,34 @@
 import type { MetadataRoute } from "next";
-import { seedContent } from "@/lib/content";
+import { getContent } from "@/lib/store";
 import { OG_IMAGE, PERSON, SITE_URL } from "@/lib/seo";
 
-// Single-page portfolio: the homepage is the indexable URL. Project
-// screenshots are listed as images so they can surface in image search.
-export default function sitemap(): MetadataRoute.Sitemap {
+// Refresh hourly so dashboard project changes reach the sitemap
+// without a redeploy.
+export const revalidate = 3600;
+
+// Single-page portfolio in two locales. Project screenshots from the
+// live content (not the seed) are listed as images for image search.
+// No lastModified: we have no accurate per-page modification time, and
+// Google ignores a lastmod that always says "now".
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const c = await getContent();
+  const local = (src?: string) =>
+    src && src.startsWith("/") ? `${SITE_URL}${src}` : null;
   const images = [
-    `${SITE_URL}${OG_IMAGE}`,
-    `${SITE_URL}${PERSON.image}`,
-    ...seedContent.projects
-      .map((p) => p.image)
-      .filter((src): src is string => Boolean(src) && src.startsWith("/"))
-      .map((src) => `${SITE_URL}${src}`),
+    ...new Set(
+      [
+        `${SITE_URL}${OG_IMAGE}`,
+        local(c.hero.portrait) ?? `${SITE_URL}${PERSON.image}`,
+        ...c.projects.map((p) => local(p.image)),
+      ].filter((src): src is string => Boolean(src)),
+    ),
   ];
 
-  const alternates = { languages: { ar: `${SITE_URL}/`, en: `${SITE_URL}/en`, "x-default": `${SITE_URL}/` } };
+  const alternates = {
+    languages: { ar: `${SITE_URL}/`, en: `${SITE_URL}/en`, "x-default": `${SITE_URL}/` },
+  };
   return [
-    { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1, images, alternates },
-    { url: `${SITE_URL}/en`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9, images, alternates },
+    { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1, images, alternates },
+    { url: `${SITE_URL}/en`, changeFrequency: "weekly", priority: 0.9, images, alternates },
   ];
 }
