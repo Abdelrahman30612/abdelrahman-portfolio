@@ -5,7 +5,12 @@ export const SITE_URL = "https://www.abdelrahman-dev.me";
 export const SITE_NAME = "Abdelrahman Mostafa";
 export const SITE_TITLE = "Abdelrahman Mostafa — Full-Stack Developer in Egypt";
 export const SITE_DESCRIPTION =
-  "Abdelrahman Mostafa (عبدالرحمن مصطفى), Full-Stack Developer in Egypt building websites, platforms and management systems with Laravel, React, Next.js and Node.js.";
+  "Abdelrahman Mostafa (عبدالرحمن مصطفى) — Full-Stack Developer in Egypt. I build complete websites, e-commerce stores, booking platforms and management systems with Laravel, React, Next.js and Node.js, from idea to launch.";
+// Arabic homepage metadata: the root route is the Arabic page, so its
+// title/description must match Arabic queries, not duplicate /en.
+export const SITE_TITLE_AR = "عبدالرحمن مصطفى — مطور Full-Stack في مصر";
+export const SITE_DESCRIPTION_AR =
+  "عبدالرحمن مصطفى (Abdelrahman Mostafa)، مطور Full-Stack في شبين الكوم، مصر. أبني مواقع ومنصات ومتاجر إلكترونية وأنظمة إدارة وحجز بـ Laravel وReact وNext.js وNode.js.";
 export const OG_IMAGE = "/og.png";
 export const OG_IMAGE_ALT =
   "Abdelrahman Mostafa — Full-Stack Developer in Egypt (Laravel, React, Next.js)";
