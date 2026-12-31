@@ -7,8 +7,10 @@ import {
   OG_IMAGE,
   OG_IMAGE_ALT,
   PERSON,
+  SITE_DESCRIPTION,
   SITE_DESCRIPTION_AR,
   SITE_NAME,
+  SITE_TITLE,
   SITE_TITLE_AR,
   SITE_URL,
 } from "@/lib/seo";
@@ -52,10 +54,12 @@ export const metadata: Metadata = {
     type: "profile",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: SITE_TITLE_AR,
-    description: SITE_DESCRIPTION_AR,
-    locale: "ar_EG",
-    alternateLocale: ["en_US"],
+    // Share preview (WhatsApp/Facebook/LinkedIn) is English by request,
+    // even though the root page itself is Arabic.
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+    alternateLocale: ["ar_EG"],
     firstName: "Abdelrahman",
     lastName: "Mostafa",
     username: "Abdelrahman30612",
@@ -71,8 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE_AR,
-    description: SITE_DESCRIPTION_AR,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [{ url: OG_IMAGE, alt: OG_IMAGE_ALT }],
   },
   other: {
