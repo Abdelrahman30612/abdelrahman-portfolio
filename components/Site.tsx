@@ -30,6 +30,7 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
             <a href="#top">{t.home}</a>
             {c.sections.experience && <a href="#experience">{t.experience}</a>}
             {c.sections.projects && <a href="#work">{t.work}</a>}
+            <a href={en ? "/en/services" : "/services"}>{t.services}</a>
             {c.sections.contact && <a href="#contact">{t.contact}</a>}
             <a
               className="lang-toggle"
@@ -150,25 +151,6 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
         </section>
       )}
 
-      {c.sections.services && (
-        <section id="services" aria-labelledby="services-title">
-          <div className="wrap">
-            <h2 className="title en" id="services-title" lang="en">{c.servicesIntro.titleEn}</h2>
-            <p className="lead">{c.servicesIntro.description}</p>
-            <div className="cards">
-              {c.services.map((s) => (
-                <div className="card" key={s.title}>
-                  <p className="en-sub">{s.titleEn}</p>
-                  <h3>{s.title}</h3>
-                  <p>{s.description}</p>
-                  <div className="tags">{s.tags.map((x) => <span key={x}>{x}</span>)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {c.sections.leadership && (
         <section className="alt" id="leadership" aria-labelledby="leadership-title">
           <div className="wrap">
@@ -266,7 +248,7 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
             {c.sections.experience && <a href="#experience">{t.experience}</a>}
             {c.sections.skills && <a href="#skills">{en ? "Skills" : "مهاراتي"}</a>}
             {c.sections.projects && <a href="#work">{t.work}</a>}
-            {c.sections.services && <a href="#services">{t.services}</a>}
+            <a href={en ? "/en/services" : "/services"}>{t.services}</a>
             <a href="#faq">{t.faq}</a>
             {c.sections.contact && <a href="#contact">{t.contact}</a>}
           </div>

@@ -10,9 +10,9 @@
 // projects are the real portfolio projects; demo limits are stated on
 // their case-study pages. Service schema carries no price/offers.
 //
-// After publishing: add /services and /en/services to app/sitemap.ts
-// (priority ~0.9, hreflang alternates) and link them from the homepage
-// nav/footer, then request indexing in Google Search Console.
+// Linked as a nav/footer tab from the homepage (no services section on
+// the homepage itself) and listed in app/sitemap.ts with hreflang
+// alternates. After publishing, request indexing in Search Console.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Metadata } from "next";

@@ -2,6 +2,7 @@ import { getContent } from "@/lib/store";
 import Site from "@/components/Site";
 import { OG_IMAGE, PERSON, SITE_DESCRIPTION, SITE_DESCRIPTION_AR, SITE_NAME, SITE_TITLE, SITE_TITLE_AR, SITE_URL } from "@/lib/seo";
 import { buildFaqJsonLd } from "@/lib/seo-content";
+import { servicesCopy, SERVICES_PATHS } from "@/lib/services-page";
 import type { SiteContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -33,12 +34,15 @@ function buildJsonLd(c: SiteContent, lang: "ar" | "en" = "ar") {
       },
     }));
 
-  const services = c.services.map((s) => ({
+  // Services live on their own page (/services, /en/services), linked
+  // from the homepage nav; offers point at that page's anchors.
+  const services = servicesCopy(lang).services.map((s) => ({
     "@type": "Offer",
     itemOffered: {
       "@type": "Service",
-      name: s.titleEn || s.title,
+      name: s.title,
       description: s.description,
+      url: `${SITE_URL}${SERVICES_PATHS[lang]}#${s.id}`,
       provider: { "@id": personId },
       areaServed: { "@type": "Country", name: "Egypt" },
     },

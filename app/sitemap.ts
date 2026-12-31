@@ -4,6 +4,7 @@ import { OG_IMAGE, PERSON, SITE_URL } from "@/lib/seo";
 import { SHIFA_IMAGE, SHIFA_PATHS } from "@/lib/shifa-case-study";
 import { SHIPTRACK } from "@/lib/shiptrack-case-study";
 import { VOLT_STORE, voltStorePath } from "@/lib/case-studies/volt-store";
+import { SERVICES_PATHS } from "@/lib/services-page";
 
 // Refresh hourly so dashboard project changes reach the sitemap
 // without a redeploy.
@@ -54,9 +55,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   };
   const voltImages = [`${SITE_URL}${VOLT_STORE.image}`];
+  const servicesAlternates = {
+    languages: {
+      ar: `${SITE_URL}${SERVICES_PATHS.ar}`,
+      en: `${SITE_URL}${SERVICES_PATHS.en}`,
+      "x-default": `${SITE_URL}${SERVICES_PATHS.ar}`,
+    },
+  };
   return [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1, images, alternates },
     { url: `${SITE_URL}/en`, changeFrequency: "weekly", priority: 0.9, images, alternates },
+    {
+      url: `${SITE_URL}${SERVICES_PATHS.ar}`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${SITE_URL}${OG_IMAGE}`],
+      alternates: servicesAlternates,
+    },
+    {
+      url: `${SITE_URL}${SERVICES_PATHS.en}`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${SITE_URL}${OG_IMAGE}`],
+      alternates: servicesAlternates,
+    },
     {
       url: `${SITE_URL}${SHIFA_PATHS.ar}`,
       changeFrequency: "monthly",
