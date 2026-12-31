@@ -5,11 +5,13 @@ import { OG_IMAGE, OG_IMAGE_ALT, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_U
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: SITE_TITLE,
+  // absolute: the root title template would append "| Abdelrahman Mostafa"
+  // and duplicate the name already in SITE_TITLE.
+  title: { absolute: SITE_TITLE },
   description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/en",
-    languages: { ar: "/", en: "/en", "x-default": "/" },
+    languages: { ar: `${SITE_URL}/`, en: "/en", "x-default": `${SITE_URL}/` },
   },
   openGraph: {
     type: "profile",

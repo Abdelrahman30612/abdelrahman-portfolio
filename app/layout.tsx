@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { Cairo, Caveat, JetBrains_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 import {
   KEYWORDS,
   OG_IMAGE,
   OG_IMAGE_ALT,
   PERSON,
-  SITE_DESCRIPTION,
+  SITE_DESCRIPTION_AR,
   SITE_NAME,
-  SITE_TITLE,
+  SITE_TITLE_AR,
   SITE_URL,
 } from "@/lib/seo";
 
@@ -22,10 +23,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_TITLE,
+    default: SITE_TITLE_AR,
     template: `%s | ${SITE_NAME}`,
   },
-  description: SITE_DESCRIPTION,
+  description: SITE_DESCRIPTION_AR,
   keywords: KEYWORDS,
   authors: [{ name: PERSON.name, url: SITE_URL }],
   creator: PERSON.name,
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
   applicationName: `${SITE_NAME} — Portfolio`,
   category: "technology",
   alternates: {
-    canonical: "/",
-    languages: { ar: "/", en: "/en", "x-default": "/" },
+    canonical: `${SITE_URL}/`,
+    languages: { ar: `${SITE_URL}/`, en: "/en", "x-default": `${SITE_URL}/` },
   },
   robots: {
     index: true,
@@ -51,8 +52,8 @@ export const metadata: Metadata = {
     type: "profile",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: SITE_TITLE_AR,
+    description: SITE_DESCRIPTION_AR,
     locale: "ar_EG",
     alternateLocale: ["en_US"],
     firstName: "Abdelrahman",
@@ -70,32 +71,55 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: SITE_TITLE_AR,
+    description: SITE_DESCRIPTION_AR,
     images: [{ url: OG_IMAGE, alt: OG_IMAGE_ALT }],
   },
   other: {
     "geo.region": "EG-MNF",
     "geo.placename": "Shebin El-Kom, Menoufia, Egypt",
-    // og:type=profile sub-fields (not emitted by Next's openGraph profile keys)
-    "profile:first_name": "Abdelrahman",
-    "profile:last_name": "Mostafa",
-    "profile:username": "Abdelrahman30612",
   },
 };
+
+// Self-hosted via next/font (no render-blocking Google Fonts request,
+// metric-adjusted fallbacks reduce CLS). Only weights actually used in
+// globals.css are loaded: 9 files instead of the previous 15.
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-cairo",
+});
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "700", "800"],
+  display: "swap",
+  variable: "--font-poppins",
+  preload: false,
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  variable: "--font-mono",
+  preload: false,
+});
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-caveat",
+  preload: false,
+});
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = (await headers()).get("x-locale") === "en" ? "en" : "ar";
   return (
-    <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang={locale}
+      dir={locale === "en" ? "ltr" : "rtl"}
+      className={`${cairo.variable} ${poppins.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

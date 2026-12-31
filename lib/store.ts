@@ -1,4 +1,5 @@
 import { put, list } from "@vercel/blob";
+import { unstable_cache } from "next/cache";
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypto";
 import { seedContent, SiteContent, ContactMessage } from "./content";
 
@@ -37,7 +38,7 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     servicesIntro: { ...seedContent.servicesIntro, ...(stored.servicesIntro ?? {}) },
     contact: { ...seedContent.contact, ...(stored.contact ?? {}) },
     projects: (() => {
-      const removed = ["نظام إدارة كافيه", "نظام إدارة صيدلية", "مواقع بورتفوليو لعملاء", "معمارية قاعدة بيانات هايبر ماركت"];
+      const removed = ["Abrazeq", "نظام إدارة كافيه", "نظام إدارة صيدلية", "مواقع بورتفوليو لعملاء", "معمارية قاعدة بيانات هايبر ماركت"];
       const mapped = (stored.projects ?? seedContent.projects).filter((p) => !removed.some((r) => p.title.includes(r))).map((p) => {
         const base = { liveUrl: "", githubUrl: "", ...p };
         if (base.title.includes("شحن") && !base.liveUrl) {
@@ -58,10 +59,19 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
   };
   return c;
 }
-export async function getContent(): Promise<SiteContent> {
+async function getContentUncached(): Promise<SiteContent> {
   const stored = await readJson<Partial<SiteContent>>("content.json");
   return stored ? normalize(stored) : seedContent;
 }
+
+// The homepage is dynamic, so without this every visit paid a Blob
+// list()+fetch() round trip before first byte. Cache for 5 minutes;
+// saving from the dashboard invalidates the tag immediately
+// (see app/api/content/route.ts). Messages are never cached.
+export const getContent = unstable_cache(getContentUncached, ["site-content"], {
+  revalidate: 300,
+  tags: ["site-content"],
+});
 export async function saveContent(c: SiteContent): Promise<boolean> {
   return writeJson("content.json", c);
 }

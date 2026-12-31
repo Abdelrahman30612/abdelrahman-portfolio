@@ -1,6 +1,7 @@
 import { getContent } from "@/lib/store";
 import Site from "@/components/Site";
-import { OG_IMAGE, PERSON, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
+import { OG_IMAGE, PERSON, SITE_DESCRIPTION, SITE_DESCRIPTION_AR, SITE_NAME, SITE_TITLE, SITE_TITLE_AR, SITE_URL } from "@/lib/seo";
+import { buildFaqJsonLd } from "@/lib/seo-content";
 import type { SiteContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ function buildJsonLd(c: SiteContent, lang: "ar" | "en" = "ar") {
   const pageUrl = lang === "en" ? `${SITE_URL}/en` : `${SITE_URL}/`;
   const personId = `${SITE_URL}/#person`;
   const websiteId = `${SITE_URL}/#website`;
-  const webpageId = `${SITE_URL}/#profilepage`;
+  const webpageId = lang === "en" ? `${SITE_URL}/en#profilepage` : `${SITE_URL}/#profilepage`;
 
   const projects = c.projects
     .filter((p) => p.title)
@@ -60,8 +61,8 @@ function buildJsonLd(c: SiteContent, lang: "ar" | "en" = "ar") {
         "@type": "ProfilePage",
         "@id": webpageId,
         url: pageUrl,
-        name: SITE_TITLE,
-        description: SITE_DESCRIPTION,
+        name: lang === "en" ? SITE_TITLE : SITE_TITLE_AR,
+        description: lang === "en" ? SITE_DESCRIPTION : SITE_DESCRIPTION_AR,
         inLanguage: lang === "en" ? "en" : "ar-EG",
         isPartOf: { "@id": websiteId },
         about: { "@id": personId },
@@ -109,6 +110,9 @@ function buildJsonLd(c: SiteContent, lang: "ar" | "en" = "ar") {
             },
           ]
         : []),
+      // FAQ section is rendered visibly in Site.tsx with the same Q&A,
+      // so the FAQPage schema matches on-page content (Google guideline).
+      buildFaqJsonLd(lang),
     ],
   };
 }

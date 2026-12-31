@@ -23,10 +23,12 @@ export default function Login() {
       <form className="login-box" onSubmit={submit}>
         <h1>داش بورد الموقع</h1>
         <p style={{ color: "var(--mut)" }}>الدخول لصاحب الموقع بس.</p>
-        <label>كلمة السر</label>
-        <input type="password" value={password} autoFocus
+        <label htmlFor="admin-password">كلمة السر</label>
+        <input id="admin-password" name="password" type="password" value={password} autoFocus
+          autoComplete="current-password" required aria-invalid={!!error}
+          aria-describedby={error ? "login-error" : undefined}
           onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
-        {error && <p style={{ color: "#ff9c9c", marginTop: 10 }}>{error}</p>}
+        {error && <p id="login-error" role="alert" style={{ color: "#ff9c9c", marginTop: 10 }}>{error}</p>}
         <button className="btn" type="submit" style={{ marginTop: 20, width: "100%", justifyContent: "center" }}>
           دخول
         </button>
