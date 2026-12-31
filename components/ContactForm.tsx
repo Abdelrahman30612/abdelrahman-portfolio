@@ -26,23 +26,23 @@ export default function ContactForm({ whatsapp, lang = "ar" }: { whatsapp: strin
   }
   return (
     <form className="contact" onSubmit={submit} style={{ position: "relative" }}>
-      <label>{t.formName}
-        <input required value={name} onChange={(e) => setName(e.target.value)} placeholder={t.formName} />
+      <label htmlFor="contact-name">{t.formName}
+        <input id="contact-name" name="name" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder={t.formName} />
       </label>
-      <label>{t.formType}
-        <select value={typeIdx} onChange={(e) => setTypeIdx(Number(e.target.value))}>
+      <label htmlFor="contact-type">{t.formType}
+        <select id="contact-type" name="type" value={typeIdx} onChange={(e) => setTypeIdx(Number(e.target.value))}>
           {t.formTypes.map((x, i) => <option key={x} value={i}>{x}</option>)}
         </select>
       </label>
-      <label>{t.formMessage}
-        <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.formMessagePh} />
+      <label htmlFor="contact-message">{t.formMessage}
+        <textarea id="contact-message" name="message" required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.formMessagePh} />
       </label>
       {/* Honeypot anti-spam field: hidden from humans, bots tend to fill it. */}
       <input type="text" name="website" value={website} tabIndex={-1} autoComplete="off"
-        aria-hidden="true" onChange={(e) => setWebsite(e.target.value)}
+        aria-hidden="true" inert onChange={(e) => setWebsite(e.target.value)}
         style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <button className="btn" type="submit">{t.formSend}</button>
-      {status && <p className="accent">{status}</p>}
+      {status && <p className="accent" role="status">{status}</p>}
     </form>
   );
 }
