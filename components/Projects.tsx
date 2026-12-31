@@ -23,17 +23,17 @@ export default function Projects({ projects, lang = "ar" }: { projects: Project[
         {(p.liveUrl || p.githubUrl || p.title.includes("شفاء")) && (
           <div className="proj-links">
             {p.title.includes("شفاء") && (
-              <a className="btn ghost small-btn" href={lang === "en" ? "/en/projects/shifa" : "/projects/shifa"}>
+              <a className="btn ghost small-btn" href={lang === "en" ? "/en/projects/shifa" : "/projects/shifa"} aria-label={`${p.title} — ${lang === "en" ? "Case study" : "دراسة الحالة"}`}>
                 {lang === "en" ? "Case study" : "دراسة الحالة"}
               </a>
             )}
             {(p.githubUrl?.includes("volt-store") || p.title.includes("Volt Store")) && (
-              <a className="btn ghost small-btn" href={lang === "en" ? "/en/projects/volt-store" : "/projects/volt-store"}>
+              <a className="btn ghost small-btn" href={lang === "en" ? "/en/projects/volt-store" : "/projects/volt-store"} aria-label={`${p.title} — ${lang === "en" ? "Case study" : "دراسة الحالة"}`}>
                 {lang === "en" ? "Case study" : "دراسة الحالة"}
               </a>
             )}
             {p.githubUrl?.includes("shipping-management-system") && (
-              <a className="btn ghost small-btn" href={lang === "en" ? "/en/projects/shiptrack" : "/projects/shiptrack"}>
+              <a className="btn ghost small-btn" href={lang === "en" ? "/en/projects/shiptrack" : "/projects/shiptrack"} aria-label={`${p.title} — ${lang === "en" ? "Case study" : "دراسة الحالة"}`}>
                 {lang === "en" ? "Case study" : "دراسة الحالة"}
               </a>
             )}

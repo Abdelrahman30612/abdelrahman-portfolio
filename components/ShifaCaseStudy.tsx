@@ -22,14 +22,16 @@ export default function ShifaCaseStudy({ lang }: { lang: CaseStudyLang }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
+      <a className="skip-link" href="#main">{lang === "en" ? "Skip to main content" : "تخطَّ إلى المحتوى الرئيسي"}</a>
       <header className="case-nav">
         <div className="wrap case-nav-in">
           <Link href={home} className="case-back">
-            ← {c.back}
+            <span aria-hidden="true">{lang === "en" ? "←" : "→"}</span> {c.back}
           </Link>
           <Link
             href={other}
             hrefLang={lang === "en" ? "ar" : "en"}
+            lang={lang === "en" ? "ar" : "en"}
             className="lang-toggle"
           >
             {c.otherLang}
@@ -37,7 +39,7 @@ export default function ShifaCaseStudy({ lang }: { lang: CaseStudyLang }) {
         </div>
       </header>
 
-      <main id="main" className="case-study">
+      <main id="main" tabIndex={-1} className="case-study">
         <div className="wrap">
           <p className="feat-tag">{c.eyebrow}</p>
           <h1>{c.h1}</h1>
@@ -49,16 +51,18 @@ export default function ShifaCaseStudy({ lang }: { lang: CaseStudyLang }) {
               href={SHIFA_LIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${c.live} ${lang === "en" ? "(opens in a new tab)" : "(يفتح في تبويب جديد)"}`}
             >
-              {c.live} ↗
+              {c.live} <span aria-hidden="true">↗</span>
             </a>
             <a
               className="btn ghost"
               href={SHIFA_GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${c.github} ${lang === "en" ? "(opens in a new tab)" : "(يفتح في تبويب جديد)"}`}
             >
-              {c.github} ↗
+              {c.github} <span aria-hidden="true">↗</span>
             </a>
           </div>
 

@@ -16,31 +16,32 @@ export default function ShipTrackCaseStudy({ lang }: { lang: CaseLang }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <nav aria-label={lang === "en" ? "Breadcrumb" : "مسار التنقل"}>
+      <a className="skip-link" href="#main">{lang === "en" ? "Skip to main content" : "تخطَّ إلى المحتوى الرئيسي"}</a>
+      <nav aria-label={lang === "en" ? "Main navigation" : "التنقل الرئيسي"}>
         <div className="nav-in">
           <Link className="sig" href={home}>Abdelrahman</Link>
           <div className="nav-links">
             <Link href={`${home}#work`}>{c.breadcrumb[1]}</Link>
-            <Link href={SHIPTRACK.path[lang === "en" ? "ar" : "en"]} hrefLang={lang === "en" ? "ar" : "en"}>
+            <Link href={SHIPTRACK.path[lang === "en" ? "ar" : "en"]} hrefLang={lang === "en" ? "ar" : "en"} lang={lang === "en" ? "ar" : "en"}>
               {c.otherLang}
             </Link>
           </div>
         </div>
       </nav>
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero case-hero">
           <div className="wrap">
-            <p className="case-crumb">
+            <nav className="case-crumb" aria-label={lang === "en" ? "Breadcrumb" : "مسار التنقل"}>
               <Link href={home}>{c.breadcrumb[0]}</Link> /{" "}
               <Link href={`${home}#work`}>{c.breadcrumb[1]}</Link> /{" "}
               <span aria-current="page">{c.breadcrumb[2]}</span>
-            </p>
+            </nav>
             <span className="feat-tag">{c.eyebrow}</span>
             <h1>{c.h1}</h1>
             <p className="lead">{c.lead}</p>
             <div className="hero-ctas">
-              <a className="btn" href={SHIPTRACK.liveUrl} target="_blank" rel="noopener noreferrer">{c.ctas.live}</a>
-              <a className="btn ghost" href={SHIPTRACK.githubUrl} target="_blank" rel="noopener noreferrer">{c.ctas.github}</a>
+              <a className="btn" href={SHIPTRACK.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.ctas.live.replace(" ↗", "")} ${lang === "en" ? "(opens in a new tab)" : "(يفتح في تبويب جديد)"}`}>{c.ctas.live}</a>
+              <a className="btn ghost" href={SHIPTRACK.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.ctas.github.replace(" ↗", "")} ${lang === "en" ? "(opens in a new tab)" : "(يفتح في تبويب جديد)"}`}>{c.ctas.github}</a>
             </div>
             <figure className="case-shot">
               <Image

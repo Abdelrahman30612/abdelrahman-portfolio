@@ -36,7 +36,10 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     about: { ...seedContent.about, ...(stored.about ?? {}) },
     skillsIntro: { ...seedContent.skillsIntro, ...(stored.skillsIntro ?? {}) },
     servicesIntro: { ...seedContent.servicesIntro, ...(stored.servicesIntro ?? {}) },
-    contact: { ...seedContent.contact, ...(stored.contact ?? {}) },
+    // Official domain email always wins over any older stored address.
+    contact: { ...seedContent.contact, ...(stored.contact ?? {}), email: seedContent.contact.email },
+    // Leadership mirrors LinkedIn; stored copies predate the update.
+    leadership: seedContent.leadership,
     projects: (() => {
       const removed = ["Abrazeq", "نظام إدارة كافيه", "نظام إدارة صيدلية", "مواقع بورتفوليو لعملاء", "معمارية قاعدة بيانات هايبر ماركت"];
       const mapped = (stored.projects ?? seedContent.projects).filter((p) => !removed.some((r) => p.title.includes(r))).map((p) => {

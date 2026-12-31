@@ -338,3 +338,50 @@ input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px;flex:none
   .svc-card:hover{transform:none}
   .svc-card:hover .svc-media img{transform:none}
 }
+
+/* mobile + accessibility fixes: compact nav, hero portrait, touch targets */
+/* signature + sub-page links are real 44px touch targets */
+.sig{display:inline-flex;align-items:center;min-height:44px}
+.case-back{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline-start:-8px}
+.case-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.case-crumb a,.crumb-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px}
+.crumb-nav li{display:flex;align-items:center}
+.info-row a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.faq-item summary{min-height:44px}
+.admin .small,.admin .tabs button{display:inline-flex;align-items:center;min-height:44px}
+/* skip-link landing shows where focus went */
+#main:focus-visible{outline:3px solid var(--accent-light);outline-offset:-3px}
+/* anchored sections clear the sticky nav */
+section[id]{scroll-margin-top:84px}
+/* tablet: keep the nav on one row, links scroll instead of wrapping */
+@media(max-width:820px){
+  .nav-in{gap:14px;padding-inline:18px}
+  .sig{font-size:1.65rem;flex:none}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;min-width:0;padding-block:2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:none;white-space:nowrap;padding:8px 10px}
+}
+/* phone: single-row sticky nav (~62px, was two rows / 110-150px) */
+@media(max-width:640px){
+  html{scroll-padding-top:76px}
+  section[id]{scroll-margin-top:76px}
+  .nav-in{flex-wrap:nowrap;gap:8px;padding:8px 14px;
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right))}
+  .sig{font-size:1.45rem}
+  .nav-links{flex:1 1 auto;margin-inline-start:0;gap:2px}
+  .nav-links a{padding:8px 9px;font-size:.9rem}
+  /* hero portrait: capped + 4/5 instead of a full-width 3/4 slab */
+  .portrait{width:min(100%,320px)}
+  .portrait img{aspect-ratio:4/5;object-position:center 20%}
+  /* hero CTAs: balanced 2-col grid, CV spans the second row on purpose */
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-ctas .btn{flex:none;justify-content:center;padding-inline:14px}
+  .hero-ctas .btn:last-child:nth-child(3){grid-column:span 2}
+  .case-ctas .btn:last-child:nth-child(2){grid-column:auto}
+}
+@media(max-width:400px){
+  .sig{font-size:1.3rem}
+  .nav-links a{padding:8px 7px;font-size:.86rem}
+}

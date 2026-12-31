@@ -75,7 +75,7 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
             )}
           </div>
           <div className="portrait">
-            <Image src={c.hero.portrait} alt={en ? "Abdelrahman Mostafa, Full-Stack Developer in Egypt" : "عبدالرحمن مصطفى، مطور Full-Stack في مصر"} width={1344} height={1792} sizes="(max-width: 640px) calc(100vw - 36px), 420px" priority fetchPriority="high" />
+            <Image src={c.hero.portrait} alt={en ? "Abdelrahman Mostafa, Full-Stack Developer in Egypt" : "عبدالرحمن مصطفى، مطور Full-Stack في مصر"} width={1344} height={1792} sizes="(max-width: 640px) min(320px, calc(100vw - 36px)), 420px" priority fetchPriority="high" />
           </div>
         </div>
       </header>
@@ -252,7 +252,7 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
             <a href="#faq">{t.faq}</a>
             {c.sections.contact && <a href="#contact">{t.contact}</a>}
           </div>
-          <p style={{ width: "100%" }}>{c.footer}</p>
+          <p style={{ width: "100%" }}>{c.footer.replace(/©\s*\d{4}/, `© ${new Date().getFullYear()}`)}</p>
         </div>
       </footer>
     </div>

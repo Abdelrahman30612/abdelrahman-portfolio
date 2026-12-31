@@ -21,10 +21,11 @@ export default function VoltStoreCaseStudy({ lang }: { lang: CaseStudyLang }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <main id="main">
+      <a className="skip-link" href="#main">{lang === "en" ? "Skip to main content" : "تخطَّ إلى المحتوى الرئيسي"}</a>
+      <main id="main" tabIndex={-1}>
         <section className="hero" style={{ paddingBottom: 40 }}>
           <div className="wrap">
-            <nav aria-label="breadcrumb" style={{ marginBottom: 18 }}>
+            <nav aria-label={lang === "en" ? "Breadcrumb" : "مسار التنقل"} className="crumb-nav" style={{ marginBottom: 8 }}>
               <ol
                 style={{
                   display: "flex",
@@ -47,7 +48,7 @@ export default function VoltStoreCaseStudy({ lang }: { lang: CaseStudyLang }) {
                 <li aria-hidden="true">/</li>
                 <li aria-current="page">Volt Store</li>
                 <li style={{ marginInlineStart: "auto" }}>
-                  <Link href={voltStorePath(otherLang)} hrefLang={otherLang}>
+                  <Link href={voltStorePath(otherLang)} hrefLang={otherLang} lang={otherLang}>
                     {otherLang === "en" ? "English" : "العربية"}
                   </Link>
                 </li>
@@ -61,7 +62,7 @@ export default function VoltStoreCaseStudy({ lang }: { lang: CaseStudyLang }) {
               {c.intro}
             </p>
             <div className="hero-ctas" style={{ marginTop: 26 }}>
-              <a className="btn" href={VOLT_STORE.liveUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={VOLT_STORE.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.liveCta.replace(" ↗", "")} ${lang === "en" ? "(opens in a new tab)" : "(يفتح في تبويب جديد)"}`}>
                 {c.liveCta}
               </a>
               <a
@@ -69,6 +70,7 @@ export default function VoltStoreCaseStudy({ lang }: { lang: CaseStudyLang }) {
                 href={VOLT_STORE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${c.githubCta.replace(" ↗", "")} ${lang === "en" ? "(opens in a new tab)" : "(يفتح في تبويب جديد)"}`}
               >
                 {c.githubCta}
               </a>

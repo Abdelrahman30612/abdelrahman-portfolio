@@ -140,11 +140,12 @@ export const seedContent: SiteContent = {
     { titleEn: "Automation & Desktop", title: "أتمتة وتطبيقات", description: "وفّر وقتك كل يوم: أتمتة للمهام المتكررة بـ n8n وPython، وتطبيقات عملية لإدارة المخزون والعمليات الداخلية من غير مجهود يدوي.", tags: ["n8n", "Python", "PyQt6", "Java"] },
   ],
   leadership: [
-    { role: "Campus Director", title: "EF Hult Prize — EELU", description: "مدير الحرم الجامعي لمسابقة Hult Prize في جامعة EELU المنوفية، ومسؤول عن قيادة الفريق وتنظيم المنافسة على مستوى الجامعة." },
-    { role: "Alpha Ambassador", title: "Microsoft Learn Student Ambassadors", description: "وصلت لمستوى Alpha في برنامج سفراء مايكروسوفت من الطلاب، وبساهم في مجتمع المطورين العالمي." },
-    { role: "Founder", title: "فرع EELU المنوفية الطلابي", description: "أسست الفرع الطلابي وبقود الفريق الأساسي في المشاريع التقنية والتنظيمية." },
-    { role: "Event Organizer", title: "UCCD — مركز التطوير المهني", description: "تنظيم وإدارة مسارات تدريب التأهيل لسوق العمل وورش التوظيف لطلاب الجامعة والخريجين." },
-    { role: "Community", title: "GDG & YLY", description: "عضو مجتمع Google Developer Groups، ومسؤول HR وقيادة في مؤسسة YLY لقادة الشباب." },
+    { role: "Campus Director", title: "Hult Prize EELU MNF", description: "مدير الحرم الجامعي لمسابقة EF Hult Prize في جامعة EELU المنوفية، ومسؤول عن قيادة الفريق وتنظيم المنافسة على مستوى الجامعة." },
+    { role: "Founder", title: "Innovation Club EELU", description: "مؤسس نادي الابتكار في جامعة EELU، وبقود الفريق في المشاريع التقنية والتنظيمية." },
+    { role: "Student Ambassador", title: "Microsoft Learn Student Ambassadors", description: "سفير Microsoft Learn من الطلاب بمستوى Alpha، وبساهم في مجتمع المطورين العالمي." },
+    { role: "HR", title: "YLY — Ministry of Youth and Sports", description: "مسؤول موارد بشرية في مبادرة YLY التابعة لوزارة الشباب والرياضة: توظيف وفرز ومقابلات الأعضاء والمتطوعين، وتنظيم تدريبات وورش تطوير مهارات." },
+    { role: "B2B", title: "AIESEC in Egypt", description: "اشتغلت على أنشطة B2B وبناء شراكات مع الشركات لدعم برامج AIESEC، من التواصل مع الشركاء لعرض القيمة والتعاون مع الفرق." },
+    { role: "Social Media", title: "AIEC — Al-Azhar Innovation & Entrepreneurship Center", description: "إدارة وإنشاء محتوى منصات التواصل الاجتماعي للترويج لمبادرات وفعاليات المركز، من التصميمات لكتابة الكابشنز وتنسيق الحملات." },
   ],
   testimonials: [],
   contact: {

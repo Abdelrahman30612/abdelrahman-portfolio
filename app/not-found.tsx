@@ -25,13 +25,13 @@ export default function NotFound() {
     >
       <div>
         <p style={{ fontSize: "4rem", fontWeight: 900, margin: 0 }}>404</p>
-        <h1 style={{ fontSize: "1.4rem" }}>الصفحة دي مش موجودة — Page not found</h1>
+        <h1 style={{ fontSize: "1.4rem" }}>الصفحة دي مش موجودة — <span lang="en">Page not found</span></h1>
         <p>
-          <a href="/" hrefLang="ar" style={{ color: "#34d399" }}>
+          <a href="/" hrefLang="ar" style={{ color: "#34d399", display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 14px" }}>
             الرئيسية
           </a>
           {" · "}
-          <a href="/en" hrefLang="en" style={{ color: "#34d399" }}>
+          <a href="/en" hrefLang="en" lang="en" style={{ color: "#34d399", display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 14px" }}>
             English home
           </a>
         </p>

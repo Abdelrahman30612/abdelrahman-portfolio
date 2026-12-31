@@ -45,14 +45,15 @@ export default function ServicesPage({ lang }: { lang: ServicesLang }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <a className="skip-link" href="#main">{lang === "en" ? "Skip to main content" : "تخطَّ إلى المحتوى الرئيسي"}</a>
       <header className="case-nav">
         <div className="wrap case-nav-in">
           <Link href={home} className="case-back">{backArrow} {c.back}</Link>
-          <Link href={other} hrefLang={lang === "en" ? "ar" : "en"} className="lang-toggle">{c.otherLang}</Link>
+          <Link href={other} hrefLang={lang === "en" ? "ar" : "en"} lang={lang === "en" ? "ar" : "en"} className="lang-toggle">{c.otherLang}</Link>
         </div>
       </header>
 
-      <main id="main" className="svc">
+      <main id="main" tabIndex={-1} className="svc">
         <div className="wrap">
           <div className="svc-hero">
             <p className="feat-tag">{c.eyebrow} ✦</p>
