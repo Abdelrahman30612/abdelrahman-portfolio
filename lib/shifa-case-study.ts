@@ -178,11 +178,11 @@ export function shifaMetadata(lang: CaseStudyLang): Metadata {
     description: c.description,
     keywords: [...c.keywords],
     alternates: {
-      canonical: path,
+      canonical: `${SITE_URL}${path}`,
       languages: {
-        ar: SHIFA_PATHS.ar,
-        en: SHIFA_PATHS.en,
-        "x-default": SHIFA_PATHS.ar,
+        ar: `${SITE_URL}${SHIFA_PATHS.ar}`,
+        en: `${SITE_URL}${SHIFA_PATHS.en}`,
+        "x-default": `${SITE_URL}${SHIFA_PATHS.ar}`,
       },
     },
     openGraph: {

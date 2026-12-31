@@ -369,11 +369,11 @@ export function servicesMetadata(lang: ServicesLang): Metadata {
     description: c.description,
     keywords: [...c.keywords],
     alternates: {
-      canonical: path,
+      canonical: `${SITE_URL}${path}`,
       languages: {
-        ar: SERVICES_PATHS.ar,
-        en: SERVICES_PATHS.en,
-        "x-default": SERVICES_PATHS.ar,
+        ar: `${SITE_URL}${SERVICES_PATHS.ar}`,
+        en: `${SITE_URL}${SERVICES_PATHS.en}`,
+        "x-default": `${SITE_URL}${SERVICES_PATHS.ar}`,
       },
     },
     openGraph: {

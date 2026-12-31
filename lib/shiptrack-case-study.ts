@@ -193,7 +193,7 @@ export function shiptrackMetadata(lang: CaseLang): Metadata {
     description: c.description,
     keywords: [...c.keywords],
     alternates: {
-      canonical: SHIPTRACK.path[lang],
+      canonical: url,
       languages: {
         ar: `${SITE_URL}${SHIPTRACK.path.ar}`,
         en: `${SITE_URL}${SHIPTRACK.path.en}`,

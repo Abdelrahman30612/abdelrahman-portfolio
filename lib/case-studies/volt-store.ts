@@ -252,10 +252,10 @@ export function voltStoreMetadata(lang: CaseStudyLang): Metadata {
     description: c.description,
     keywords: c.keywords,
     alternates: {
-      canonical: path,
+      canonical: url,
       languages: {
         ar: `${SITE_URL}${voltStorePath("ar")}`,
-        en: voltStorePath("en"),
+        en: `${SITE_URL}${voltStorePath("en")}`,
         "x-default": `${SITE_URL}${voltStorePath("ar")}`,
       },
     },

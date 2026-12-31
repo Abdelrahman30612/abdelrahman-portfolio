@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: { absolute: SITE_TITLE },
   description: SITE_DESCRIPTION,
   alternates: {
-    canonical: "/en",
-    languages: { ar: `${SITE_URL}/`, en: "/en", "x-default": `${SITE_URL}/` },
+    canonical: `${SITE_URL}/en`,
+    languages: { ar: `${SITE_URL}/`, en: `${SITE_URL}/en`, "x-default": `${SITE_URL}/` },
   },
   openGraph: {
     type: "profile",
