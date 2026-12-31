@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import type { Project } from "@/lib/content";
 import { dict, Lang } from "@/lib/i18n";
 
@@ -11,7 +12,7 @@ export default function Projects({ projects, lang = "ar" }: { projects: Project[
   const card = (p: Project, feat: boolean) => (
     <article className="proj" key={p.title}>
       <div className="thumb">
-        {p.image ? <img src={p.image} alt={p.title} loading="lazy" />
+        {p.image ? <Image src={p.image} alt={lang === "en" ? `Screenshot of ${p.title}${p.tags.length ? ` — built with ${p.tags.join(", ")}` : ""}` : `لقطة شاشة من ${p.title}${p.tags.length ? ` — مبني بـ ${p.tags.join("، ")}` : ""}`} width={1280} height={800} sizes="(max-width: 900px) 100vw, 560px" loading="lazy" />
           : <span className="type">{p.title}</span>}
       </div>
       <div className="body">
@@ -21,8 +22,8 @@ export default function Projects({ projects, lang = "ar" }: { projects: Project[
         <div className="tags">{p.tags.map((x) => <span key={x}>{x}</span>)}</div>
         {(p.liveUrl || p.githubUrl) && (
           <div className="proj-links">
-            {p.liveUrl && <a className="btn small-btn" href={p.liveUrl} target="_blank" rel="noreferrer">{t.live}</a>}
-            {p.githubUrl && <a className="btn ghost small-btn" href={p.githubUrl} target="_blank" rel="noreferrer">{t.github}</a>}
+            {p.liveUrl && <a className="btn small-btn" href={p.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} — ${t.live}`}>{t.live}</a>}
+            {p.githubUrl && <a className="btn ghost small-btn" href={p.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} — GitHub`}>{t.github}</a>}
           </div>
         )}
       </div>

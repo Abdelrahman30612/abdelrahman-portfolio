@@ -2,18 +2,15 @@
 import { useEffect, useState } from "react";
 import type { SiteContent } from "@/lib/content";
 import { dict, Lang } from "@/lib/i18n";
+import Image from "next/image";
 import Projects from "@/components/Projects";
 import ContactForm from "@/components/ContactForm";
 
-export default function Site({ c }: { c: SiteContent }) {
-  const [lang, setLang] = useState<Lang>("ar");
+export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initialLang?: Lang }) {
+  const [lang] = useState<Lang>(initialLang);
   const t = dict[lang];
   const en = lang === "en";
 
-  useEffect(() => {
-    const saved = localStorage.getItem("lang");
-    if (saved === "en" || saved === "ar") setLang(saved);
-  }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = en ? "ltr" : "rtl";
@@ -28,7 +25,7 @@ export default function Site({ c }: { c: SiteContent }) {
 
   return (
     <div style={themeVars} dir={en ? "ltr" : "rtl"} lang={lang}>
-      <nav>
+      <nav aria-label={en ? "Main navigation" : "التنقل الرئيسي"}>
         <div className="nav-in">
           <a className="sig" href="#top">Abdelrahman</a>
           <div className="nav-links">
@@ -36,13 +33,14 @@ export default function Site({ c }: { c: SiteContent }) {
             <a href="#experience">{t.experience}</a>
             <a href="#work">{t.work}</a>
             <a href="#contact">{t.contact}</a>
-            <button
+            <a
               className="lang-toggle"
-              onClick={() => setLang(en ? "ar" : "en")}
+              href={en ? "/" : "/en"}
+              hrefLang={en ? "ar" : "en"}
               aria-label={en ? "التبديل للعربية" : "Switch to English"}
             >
               {en ? "عربي" : "EN"}
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -53,9 +51,10 @@ export default function Site({ c }: { c: SiteContent }) {
             <p className="greet">{en ? (c.hero.greetingEn || c.hero.greeting) : c.hero.greeting}{" "}
               <b>{en ? (c.hero.nameEn || c.hero.name) : c.hero.name}</b></p>
             <p className="role">{c.hero.roleLine}</p>
-            <h1>{en ? (c.hero.headlineEn || c.hero.headline) : c.hero.headline}{" "}
+            <h1><span className="sr-only">{en ? "Abdelrahman Mostafa — Full-Stack Developer in Egypt. " : "عبدالرحمن مصطفى — مطور Full-Stack في مصر. "}</span>{en ? (c.hero.headlineEn || c.hero.headline) : c.hero.headline}{" "}
               <span className="accent">{en ? (c.hero.headlineAccentEn || c.hero.headlineAccent) : c.hero.headlineAccent}</span></h1>
             <p className="desc">{en ? (c.hero.descriptionEn || c.hero.description) : c.hero.description}</p>
+            <p className="desc" style={{ marginTop: 10, fontSize: ".95rem" }}>{en ? "Full-Stack Developer in Shebin El-Kom, Egypt — Laravel, React, Next.js and Node.js." : "مطور Full-Stack في شبين الكوم، مصر — Laravel وReact وNext.js وNode.js."}</p>
             <div className="hero-ctas">
               <a className="btn" href="#contact">{en ? (c.hero.primaryCtaEn || c.hero.primaryCta) : c.hero.primaryCta}</a>
               <a className="btn ghost" href="#work">{en ? (c.hero.secondaryCtaEn || c.hero.secondaryCta) : c.hero.secondaryCta}</a>
@@ -77,15 +76,17 @@ export default function Site({ c }: { c: SiteContent }) {
             )}
           </div>
           <div className="portrait">
-            <img src={c.hero.portrait} alt={en ? (c.hero.nameEn || c.hero.name) : c.hero.name} />
+            <Image src={c.hero.portrait} alt={en ? "Abdelrahman Mostafa, Full-Stack Developer in Egypt" : "عبدالرحمن مصطفى، مطور Full-Stack في مصر"} width={1344} height={1792} sizes="(max-width: 900px) 100vw, 480px" priority />
           </div>
         </div>
       </header>
 
+      <main>
+
       {c.sections.about && (
-        <section>
+        <section id="about" aria-labelledby="about-title">
           <div className="wrap">
-            <h2 className="title en">{c.about.titleEn} <span className="accent">{c.about.titleAccent}</span></h2>
+            <h2 className="title en" id="about-title">{c.about.titleEn} <span className="accent">{c.about.titleAccent}</span></h2>
             <p className="lead">{en ? (c.about.introEn || c.about.intro) : c.about.intro}</p>
             <p className="lead" style={{ marginTop: 12 }}>{en ? (c.about.bodyEn || c.about.body) : c.about.body}</p>
             <div className="stats">
@@ -101,9 +102,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.experience && (
-        <section className="alt" id="experience">
+        <section className="alt" id="experience" aria-labelledby="experience-title">
           <div className="wrap">
-            <h2 className="title en">{t.workExperience}</h2>
+            <h2 className="title en" id="experience-title">{t.workExperience}</h2>
             <div className="cards">
               {c.experience.map((e) => (
                 <div className="card" key={e.title}>
@@ -118,9 +119,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.skills && (
-        <section>
+        <section id="skills" aria-labelledby="skills-title">
           <div className="wrap">
-            <h2 className="title">{c.skillsIntro.title} <span className="accent">{c.skillsIntro.titleAccent}</span></h2>
+            <h2 className="title" id="skills-title">{c.skillsIntro.title} <span className="accent">{c.skillsIntro.titleAccent}</span></h2>
             <p className="lead">{c.skillsIntro.description}</p>
             <div className="badges">
               {c.skillsIntro.badges.map((b) => <span key={b}>{b}</span>)}
@@ -140,9 +141,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.projects && (
-        <section className="alt" id="work">
+        <section className="alt" id="work" aria-labelledby="work-title">
           <div className="wrap">
-            <h2 className="title en">{t.featuredProjects}</h2>
+            <h2 className="title en" id="work-title">{t.featuredProjects}</h2>
             <p className="lead">{t.featuredLead}</p>
             <div style={{ marginTop: 34 }}>
               <Projects projects={c.projects} lang={lang} />
@@ -152,9 +153,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.services && (
-        <section id="services">
+        <section id="services" aria-labelledby="services-title">
           <div className="wrap">
-            <h2 className="title en">{c.servicesIntro.titleEn}</h2>
+            <h2 className="title en" id="services-title">{c.servicesIntro.titleEn}</h2>
             <p className="lead">{c.servicesIntro.description}</p>
             <div className="cards">
               {c.services.map((s) => (
@@ -171,9 +172,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.leadership && (
-        <section className="alt">
+        <section className="alt" id="leadership" aria-labelledby="leadership-title">
           <div className="wrap">
-            <h2 className="title en">{t.leadership}</h2>
+            <h2 className="title en" id="leadership-title">{t.leadership}</h2>
             <div className="cards">
               {c.leadership.map((l) => (
                 <div className="card" key={l.title}>
@@ -188,9 +189,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.testimonials && c.testimonials.length > 0 && (
-        <section id="testimonials">
+        <section id="testimonials" aria-labelledby="testimonials-title">
           <div className="wrap">
-            <h2 className="title">{t.testimonials}</h2>
+            <h2 className="title" id="testimonials-title">{t.testimonials}</h2>
             <div className="cards">
               {c.testimonials.map((tm, i) => (
                 <figure className="card testi" key={`${tm.name}-${i}`}>
@@ -207,9 +208,9 @@ export default function Site({ c }: { c: SiteContent }) {
       )}
 
       {c.sections.contact && (
-        <section id="contact" className={c.testimonials.length > 0 && c.sections.testimonials ? "alt" : ""}>
+        <section id="contact" aria-labelledby="contact-title" className={c.testimonials.length > 0 && c.sections.testimonials ? "alt" : ""}>
           <div className="wrap">
-            <h2 className="title en">{c.contact.titleEn}</h2>
+            <h2 className="title en" id="contact-title">{c.contact.titleEn}</h2>
             <p className="lead">{c.contact.description}</p>
             <div className="contact-grid">
               <div>
@@ -221,11 +222,11 @@ export default function Site({ c }: { c: SiteContent }) {
                   <small>PHONE</small>
                   <a href={`tel:${c.contact.phone.replace(/\s/g, "")}`} className="en">{c.contact.phone}</a>
                   {" · "}
-                  <a href={`https://wa.me/${c.contact.whatsapp}`} target="_blank" rel="noreferrer">whatsapp ↗</a>
+                  <a href={`https://wa.me/${c.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">whatsapp ↗</a>
                 </div>
                 <div className="info-row">
                   <small>LINKEDIN</small>
-                  <a href={c.contact.linkedin} target="_blank" rel="noreferrer" className="en">{c.contact.linkedinLabel} ↗</a>
+                  <a href={c.contact.linkedin} target="_blank" rel="me noopener noreferrer" className="en">{c.contact.linkedinLabel} ↗</a>
                 </div>
                 <div className="info-row">
                   <small>LOCATION</small>
@@ -238,12 +239,16 @@ export default function Site({ c }: { c: SiteContent }) {
         </section>
       )}
 
+      </main>
+
       <footer>
         <div className="wrap foot-in">
           <span className="sig">Abdelrahman</span>
           <div className="foot-links">
             <a href="#top">{t.home}</a>
+            <a href="#about">{en ? "About" : "نبذة"}</a>
             <a href="#experience">{t.experience}</a>
+            <a href="#skills">{en ? "Skills" : "مهاراتي"}</a>
             <a href="#work">{t.work}</a>
             <a href="#services">{t.services}</a>
             <a href="#contact">{t.contact}</a>
