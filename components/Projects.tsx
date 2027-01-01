@@ -8,6 +8,7 @@ export default function Projects({ projects, lang = "ar" }: { projects: Project[
   const t = dict[lang];
   const [filter, setFilter] = useState<"all" | "web" | "sys">("all");
   const featured = projects.filter((p) => p.featured);
+  const hasMore = projects.some((p) => !p.featured);
   const rest = projects.filter((p) => !p.featured && (filter === "all" || p.category === filter));
   const card = (p: Project, feat: boolean) => (
     <article className="proj" key={p.title}>
@@ -47,15 +48,19 @@ export default function Projects({ projects, lang = "ar" }: { projects: Project[
   return (
     <>
       <div className="proj-grid">{featured.map((p) => card(p, true))}</div>
-      <h3 style={{ marginTop: 48, fontSize: "1.5rem" }} className="en">{t.moreProjects}</h3>
-      <p className="lead">{t.moreLead}</p>
-      <div className="filters" role="group" aria-label={lang === "en" ? "Filter projects by type" : "فلترة المشاريع حسب النوع"}>
-        {([["all", t.filterAll], ["web", t.filterWeb], ["sys", t.filterSys]] as const).map(([v, label]) => (
-          <button key={v} type="button" className={filter === v ? "on" : ""} aria-pressed={filter === v} aria-controls="more-projects-grid" onClick={() => setFilter(v)}>{label}</button>
-        ))}
-      </div>
-      <p className="sr-only" role="status">{lang === "en" ? `${rest.length} projects shown` : `يُعرض الآن ${rest.length} مشروعًا`}</p>
-      <div className="proj-grid" id="more-projects-grid">{rest.map((p) => card(p, false))}</div>
+      {hasMore && (
+        <>
+          <h3 style={{ marginTop: 48, fontSize: "1.5rem" }} className="en">{t.moreProjects}</h3>
+          <p className="lead">{t.moreLead}</p>
+          <div className="filters" role="group" aria-label={lang === "en" ? "Filter projects by type" : "فلترة المشاريع حسب النوع"}>
+            {([["all", t.filterAll], ["web", t.filterWeb], ["sys", t.filterSys]] as const).map(([v, label]) => (
+              <button key={v} type="button" className={filter === v ? "on" : ""} aria-pressed={filter === v} aria-controls="more-projects-grid" onClick={() => setFilter(v)}>{label}</button>
+            ))}
+          </div>
+          <p className="sr-only" role="status">{lang === "en" ? `${rest.length} projects shown` : `يُعرض الآن ${rest.length} مشروعًا`}</p>
+          <div className="proj-grid" id="more-projects-grid">{rest.map((p) => card(p, false))}</div>
+        </>
+      )}
     </>
   );
 }
