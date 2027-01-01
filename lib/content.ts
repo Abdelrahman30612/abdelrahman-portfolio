@@ -139,14 +139,9 @@ export const seedContent: SiteContent = {
     { titleEn: "APIs & Databases", title: "APIs وقواعد بيانات", description: "أساس يتحمّل النمو: تصميم قواعد بيانات سليم وREST APIs آمنة وموثقة تربط موقعك أو تطبيقك بأي خدمة خارجية بسهولة.", tags: ["REST APIs", "ERD", "MySQL", "MongoDB"] },
     { titleEn: "Automation & Desktop", title: "أتمتة وتطبيقات", description: "وفّر وقتك كل يوم: أتمتة للمهام المتكررة بـ n8n وPython، وتطبيقات عملية لإدارة المخزون والعمليات الداخلية من غير مجهود يدوي.", tags: ["n8n", "Python", "PyQt6", "Java"] },
   ],
-  leadership: [
-    { role: "Campus Director", title: "Hult Prize EELU MNF", description: "مدير الحرم الجامعي لمسابقة EF Hult Prize في جامعة EELU المنوفية، ومسؤول عن قيادة الفريق وتنظيم المنافسة على مستوى الجامعة." },
-    { role: "Founder", title: "Innovation Club EELU", description: "مؤسس نادي الابتكار في جامعة EELU، وبقود الفريق في المشاريع التقنية والتنظيمية." },
-    { role: "Student Ambassador", title: "Microsoft Learn Student Ambassadors", description: "سفير Microsoft Learn من الطلاب بمستوى Alpha، وبساهم في مجتمع المطورين العالمي." },
-    { role: "HR", title: "YLY — Ministry of Youth and Sports", description: "مسؤول موارد بشرية في مبادرة YLY التابعة لوزارة الشباب والرياضة: توظيف وفرز ومقابلات الأعضاء والمتطوعين، وتنظيم تدريبات وورش تطوير مهارات." },
-    { role: "B2B", title: "AIESEC in Egypt", description: "اشتغلت على أنشطة B2B وبناء شراكات مع الشركات لدعم برامج AIESEC، من التواصل مع الشركاء لعرض القيمة والتعاون مع الفرق." },
-    { role: "Social Media", title: "AIEC — Al-Azhar Innovation & Entrepreneurship Center", description: "إدارة وإنشاء محتوى منصات التواصل الاجتماعي للترويج لمبادرات وفعاليات المركز، من التصميمات لكتابة الكابشنز وتنسيق الحملات." },
-  ],
+  // Career (places he worked). Empty for now: the section stays hidden
+  // until an entry is added from the dashboard.
+  leadership: [],
   testimonials: [],
   contact: {
     titleEn: "Contact",

@@ -38,8 +38,12 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     servicesIntro: { ...seedContent.servicesIntro, ...(stored.servicesIntro ?? {}) },
     // Official domain email always wins over any older stored address.
     contact: { ...seedContent.contact, ...(stored.contact ?? {}), email: seedContent.contact.email },
-    // Leadership mirrors LinkedIn; stored copies predate the update.
-    leadership: seedContent.leadership,
+    // Career: volunteering entries were removed (2027-01-01). Filter the
+    // old stored copies out, but keep anything added later from the
+    // dashboard so the section reappears once it has real entries.
+    leadership: (stored.leadership ?? seedContent.leadership).filter(
+      (l) => !["Hult Prize EELU MNF", "Innovation Club EELU", "Microsoft Learn Student Ambassadors", "YLY — Ministry of Youth and Sports", "AIESEC in Egypt", "AIEC — Al-Azhar Innovation & Entrepreneurship Center"].includes(l.title)
+    ),
     projects: (() => {
       const removed = ["Abrazeq", "نظام إدارة كافيه", "نظام إدارة صيدلية", "مواقع بورتفوليو لعملاء", "معمارية قاعدة بيانات هايبر ماركت"];
       const mapped = (stored.projects ?? seedContent.projects).filter((p) => !removed.some((r) => p.title.includes(r))).map((p) => {
