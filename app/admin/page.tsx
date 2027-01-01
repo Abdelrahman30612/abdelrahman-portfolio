@@ -3,7 +3,7 @@ import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SiteContent, ContactMessage } from "@/lib/content";
 
-const TABS = ["الهيرو", "النبذة", "الخبرة", "المهارات", "المشاريع", "الخدمات", "القيادة", "آراء العملاء", "التواصل", "الألوان والأقسام", "الرسائل"] as const;
+const TABS = ["الهيرو", "النبذة", "الخبرة", "المهارات", "المشاريع", "الخدمات", "الكارير", "آراء العملاء", "التواصل", "الألوان والأقسام", "الرسائل"] as const;
 
 function F({ label, value, onChange, area }: {
   label: string; value: string; onChange: (v: string) => void; area?: boolean;
@@ -237,13 +237,14 @@ export default function Admin() {
         ))}
       </>)}
 
-      {tab === "القيادة" && (<>
-                <button className="small" onClick={() => set((d) => { d.leadership.unshift({ role: "", title: "دور جديد", description: "" }); })}>+ إضافة دور</button>
+      {tab === "الكارير" && (<>
+        <p style={{ color: "var(--mut)" }}>أماكن الشغل اللي اشتغلت فيها. القسم بيظهر في الموقع بس لما يكون فيه مكان شغل واحد على الأقل، ولو فاضي بيختفي.</p>
+                <button className="small" onClick={() => set((d) => { d.leadership.unshift({ role: "", title: "مكان شغل جديد", description: "" }); })}>+ إضافة مكان شغل</button>
 
         {c.leadership.map((l, i) => (
           <div className="item" key={i}>
-            <F label="الدور" value={l.role} onChange={(v) => set((d) => { d.leadership[i].role = v; })} />
-            <F label="العنوان" value={l.title} onChange={(v) => set((d) => { d.leadership[i].title = v; })} />
+            <F label="المسمى الوظيفي" value={l.role} onChange={(v) => set((d) => { d.leadership[i].role = v; })} />
+            <F label="جهة الشغل" value={l.title} onChange={(v) => set((d) => { d.leadership[i].title = v; })} />
             <F label="الوصف" area value={l.description} onChange={(v) => set((d) => { d.leadership[i].description = v; })} />
             {listControls(c.leadership, i, function (a) { (this as SiteContent).leadership = a; })}
           </div>
@@ -288,7 +289,7 @@ export default function Admin() {
         ))}
         <h2 style={{ marginTop: 30, fontSize: "1.17rem" }}>إظهار / إخفاء الأقسام</h2>
         {([["about", "النبذة"], ["experience", "الخبرة"], ["skills", "المهارات"], ["projects", "المشاريع"],
-           ["services", "الخدمات"], ["leadership", "القيادة"], ["testimonials", "آراء العملاء"], ["contact", "التواصل"]] as const).map(([key, label]) => (
+           ["services", "الخدمات"], ["leadership", "الكارير (أماكن الشغل)"], ["testimonials", "آراء العملاء"], ["contact", "التواصل"]] as const).map(([key, label]) => (
           <label className="row" key={key} style={{ gap: 8 }}>
             <input type="checkbox" checked={c.sections[key]}
               onChange={(e) => set((d) => { d.sections[key] = e.target.checked; })} />
