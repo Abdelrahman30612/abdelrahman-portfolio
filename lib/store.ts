@@ -39,11 +39,20 @@ function normalize(stored: Partial<SiteContent>): SiteContent {
     // Official domain email always wins over any older stored address.
     contact: { ...seedContent.contact, ...(stored.contact ?? {}), email: seedContent.contact.email },
     // Career: volunteering entries were removed (2027-01-01). Filter the
-    // old stored copies out, but keep anything added later from the
+    // old stored copies out by keyword (titles varied over time, so exact
+    // matching missed some), but keep anything added later from the
     // dashboard so the section reappears once it has real entries.
-    leadership: (stored.leadership ?? seedContent.leadership).filter(
-      (l) => !["Hult Prize EELU MNF", "Innovation Club EELU", "Microsoft Learn Student Ambassadors", "YLY — Ministry of Youth and Sports", "AIESEC in Egypt", "AIEC — Al-Azhar Innovation & Entrepreneurship Center"].includes(l.title)
-    ),
+    leadership: (stored.leadership ?? seedContent.leadership).filter((l) => {
+      const haystack = `${l.role ?? ""} ${l.title ?? ""}`.toLowerCase();
+      const volunteering = [
+        "hult", "هالت",
+        "eelu branch", "student branch", "eelu menoufia", "eelu-mnf", "eelu mnf", "فرع الجامعة", "فرع eelu",
+        "uccd", "gdg", "google developer",
+        "yly", "innovation", "الابتكار",
+        "microsoft", "aiesec", "aiec",
+      ];
+      return !volunteering.some((k) => haystack.includes(k));
+    }),
     projects: (() => {
       const removed = ["Abrazeq", "نظام إدارة كافيه", "نظام إدارة صيدلية", "مواقع بورتفوليو لعملاء", "معمارية قاعدة بيانات هايبر ماركت"];
       const mapped = (stored.projects ?? seedContent.projects).filter((p) => !removed.some((r) => p.title.includes(r))).map((p) => {
