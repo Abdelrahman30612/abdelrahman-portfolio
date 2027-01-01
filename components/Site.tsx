@@ -13,6 +13,8 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
   const en = lang === "en";
   const faq = seoContent[lang];
   const showTestimonials = c.sections.testimonials && c.testimonials.length > 0;
+  // Career shows only when it has entries; empty = hidden entirely.
+  const showCareer = c.sections.leadership && c.leadership.length > 0;
 
   const themeVars = {
     "--accent": c.theme.accent,
@@ -151,10 +153,10 @@ export default function Site({ c, initialLang = "ar" }: { c: SiteContent; initia
         </section>
       )}
 
-      {c.sections.leadership && (
-        <section className="alt" id="leadership" aria-labelledby="leadership-title">
+      {showCareer && (
+        <section className="alt" id="career" aria-labelledby="career-title">
           <div className="wrap">
-            <h2 className="title en" id="leadership-title" lang="en">{t.leadership}</h2>
+            <h2 className="title en" id="career-title" lang="en">{t.leadership}</h2>
             <div className="cards">
               {c.leadership.map((l) => (
                 <div className="card" key={l.title}>
